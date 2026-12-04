@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Rocket } from "lucide-react";
 import { GameCover, MASCOT_URL, Stars, StatusBadge } from "@/components/yuyu/brand";
+import { LaunchSpotlight } from "@/components/yuyu/launch-spotlight";
+import { getSpotlightGames } from "@/lib/dashboard";
 import { PublicFooter, PublicHeader, WhatsFab } from "@/components/yuyu/public-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,32 +25,20 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { games, settings, communities, contents } = useData();
-  const featured = games.find((g) => g.status === "Lançado") ?? games[0];
-  const upcoming = games.filter((g) => g.status !== "Lançado");
+  const spotlight = getSpotlightGames(games);
+  const upcoming = [...games]
+    .filter((g) => g.status !== "Lançado")
+    .sort((a, b) => {
+      const aIndex = spotlight.findIndex((game) => game.id === a.id);
+      const bIndex = spotlight.findIndex((game) => game.id === b.id);
+      return (aIndex < 0 ? 99 : aIndex) - (bIndex < 0 ? 99 : bIndex);
+    });
   const [form, setForm] = useState({ name: "", service: SERVICES[0]!.name, message: "" });
 
   return (
     <div className="min-h-screen bg-background">
       <PublicHeader />
-      <section className="relative overflow-hidden bg-hero">
-        <Stars />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 md:grid-cols-2 md:py-20">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-card/70 px-3 py-1 text-xs font-bold text-primary"><Rocket className="size-3.5" /> Estúdio de jogos e software</span>
-            <h1 className="mt-4 text-5xl font-bold leading-tight text-foreground md:text-6xl">{settings.company}</h1>
-            <p className="mt-3 inline-block rounded-2xl bg-cream px-4 py-2 font-display text-xl text-foreground shadow-soft">{settings.slogan}</p>
-            {featured && (
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link to="/jogos/$slug" params={{ slug: featured.slug }}>
-                  <Button size="lg" className="rounded-full bg-brand shadow-soft">Lançamento: {featured.name} <ArrowRight /></Button>
-                </Link>
-                <a href="#contato"><Button size="lg" variant="secondary" className="rounded-full">Pedir orçamento</Button></a>
-              </div>
-            )}
-          </div>
-          <img src={MASCOT_URL} alt="Mascote foguete da YUYU PLAYHUB" className="animate-floaty mx-auto w-64 md:w-80" />
-        </div>
-      </section>
+      <LaunchSpotlight games={games} />
 
       <main className="mx-auto max-w-6xl space-y-16 px-4 pt-14">
         <section id="jogos">

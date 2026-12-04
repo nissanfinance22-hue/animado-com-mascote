@@ -1,9 +1,24 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import mascot from "@/assets/yuyu_rocket_mascot.gif.asset.json";
+import powerRangerArt from "@/assets/power-ranger-idle-cover.png.asset.json";
+import lineageArt from "@/assets/lineage-ii-preludio-cover.png.asset.json";
+import patoWingsArt from "@/assets/pato-wings-cover.png.asset.json";
+import pokeEmeraldArt from "@/assets/poke-emerald-saga-cover.png.asset.json";
 import type { Game } from "@/lib/store";
 
 export const MASCOT_URL = mascot.url;
+
+const GAME_ART: Record<string, { url: string; position?: string }> = {
+  "power-ranger-idle": { url: powerRangerArt.url, position: "center 30%" },
+  "lineage-ii-preludio": { url: lineageArt.url, position: "center 28%" },
+  "pato-wings": { url: patoWingsArt.url, position: "center" },
+  "poke-emerald-saga": { url: pokeEmeraldArt.url, position: "center" },
+};
+
+export function getGameArt(slug: string) {
+  return GAME_ART[slug];
+}
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -38,18 +53,25 @@ export function ThemeToggle() {
     localStorage.setItem("yuyu-theme", next ? "dark" : "light");
   };
   return (
-    <button onClick={toggle} aria-label="Alternar modo claro e escuro" className="grid size-10 place-items-center rounded-full bg-card text-foreground shadow-soft transition hover:scale-105">
+    <button onClick={toggle} aria-label="Alternar modo claro e escuro" className="grid size-10 shrink-0 place-items-center rounded-full bg-card text-foreground shadow-soft transition hover:scale-105">
       {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
     </button>
   );
 }
 
 export function GameCover({ game, className = "" }: { game: Game; className?: string }) {
+  const art = getGameArt(game.slug);
   return (
     <div className={`relative grid place-items-center overflow-hidden ${className}`} style={{ backgroundImage: `var(--cover-${game.cover})` }}>
-      <span className="absolute left-4 top-3 text-xl text-primary-foreground/70">✦</span>
-      <span className="absolute bottom-5 right-6 text-primary-foreground/60">✦</span>
-      <span className="text-7xl drop-shadow-lg transition-transform duration-500 group-hover:scale-110">{game.emoji}</span>
+      {art ? (
+        <img src={art.url} alt={`Arte de ${game.name}`} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" style={{ objectPosition: art.position }} loading="lazy" />
+      ) : (
+        <>
+          <span className="absolute left-4 top-3 text-xl text-primary-foreground/70">✦</span>
+          <span className="absolute bottom-5 right-6 text-primary-foreground/60">✦</span>
+          <span className="text-7xl drop-shadow-lg transition-transform duration-500 group-hover:scale-110">{game.emoji}</span>
+        </>
+      )}
     </div>
   );
 }

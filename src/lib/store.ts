@@ -69,10 +69,11 @@ export const SEED: AppData = {
     { id: "f2", description: "Servidores (exemplo)", type: "Despesa", value: 350, date: "" },
   ],
   communities: [
+    { id: "s0", name: "WhatsApp", url: "https://chat.whatsapp.com/GKgSmajtLXqA6SRszRrvwA", members: "Entrar no grupo" },
     { id: "s1", name: "Discord", url: "", members: "" }, { id: "s2", name: "YouTube", url: "", members: "" },
     { id: "s3", name: "TikTok", url: "", members: "" }, { id: "s4", name: "Instagram", url: "", members: "" },
   ],
-  settings: { company: "YUYU PLAYHUB", slogan: "Pequenas ideias. Grandes universos.", whatsapp: "", email: "" },
+  settings: { company: "YUYU PLAYHUB", slogan: "Pequenas ideias. Grandes universos.", whatsapp: "https://chat.whatsapp.com/GKgSmajtLXqA6SRszRrvwA", email: "" },
 };
 
 const KEY = "yuyu-playhub-v1";
@@ -85,7 +86,14 @@ function load() {
   loaded = true;
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (raw) state = { ...SEED, ...(JSON.parse(raw) as Partial<AppData>) };
+    if (raw) {
+      const saved = JSON.parse(raw) as Partial<AppData>;
+      state = { ...SEED, ...saved, settings: { ...SEED.settings, ...saved.settings } };
+      if (!state.settings.whatsapp.trim()) state.settings = { ...state.settings, whatsapp: SEED.settings.whatsapp };
+      if (!state.communities.some((community) => community.name === "WhatsApp")) {
+        state.communities = [...SEED.communities.filter((community) => community.name === "WhatsApp"), ...state.communities];
+      }
+    }
   } catch { /* ignore */ }
 }
 function emit() {
@@ -114,6 +122,7 @@ export function useData(): AppData {
 }
 
 export function waLink(number: string, text: string) {
+  if (/^https?:\/\//i.test(number.trim())) return number.trim();
   const n = number.replace(/\D/g, "");
   return `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
 }
