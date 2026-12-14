@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GERA NO GRAU — A nova plataforma do Grau MS</title>
+<meta name="description" content="GERA NO GRAU: poste e assista vídeos de grau, rolezinhos e encontros. A nova plataforma do Grau MS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="js/supabase-config.js"></script>
+<style>
+  :root{
+    --bg:#0a0a0a; --bg2:#111; --card:#161616; --card2:#1d1d1d;
+    --red:#e10600; --red2:#ff1e14; --text:#fff; --muted:#a7a7a7; --line:#262626;
+    --radius:14px; --top:64px; --side:232px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,textarea,select{font-family:inherit;color:var(--text)}
+  ::-webkit-scrollbar{width:10px;height:8px}
+  ::-webkit-scrollbar-thumb{background:#333;border-radius:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  .brush{font-family:'Permanent Marker',cursive;font-weight:400}
+
+  /* ---------- Topo ---------- */
+  header{position:fixed;inset:0 0 auto 0;height:var(--top);background:rgba(10,10,10,.96);backdrop-filter:blur(8px);
+    display:flex;align-items:center;gap:16px;padding:0 18px;z-index:200;border-bottom:1px solid var(--line)}
+  .icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative}
+  .icon-btn:hover{background:var(--card2)}
+  .icon-btn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .logo{display:flex;align-items:center;gap:9px;flex:none;cursor:pointer}
+  .logo-bike{width:44px;height:44px;border:2px solid var(--red);border-radius:10px;display:grid;place-items:center;
+    background:radial-gradient(circle at 30% 20%,#3a0503,#0d0d0d 70%);transform:rotate(-3deg)}
+  .logo-bike svg{width:34px;height:34px}
+  .logo-text{line-height:.85;font-size:19px;letter-spacing:.5px}
+  .logo-text .w{color:#fff}.logo-text .r{color:var(--red2);font-size:23px}
+  .search{flex:1;max-width:640px;margin:0 auto;display:flex}
+  .search input{flex:1;background:#121212;border:1px solid #2c2c2c;border-right:none;border-radius:999px 0 0 999px;
+    padding:11px 18px;font-size:15px;outline:none;min-width:0}
+  .search input:focus{border-color:var(--red)}
+  .search button{width:64px;background:#1c1c1c;border:1px solid #2c2c2c;border-radius:0 999px 999px 0;display:grid;place-items:center}
+  .search button:hover{background:#262626}
+  .search button svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+  .btn-post{flex:none;border:1.5px solid var(--red);color:#fff;border-radius:999px;padding:10px 18px;
+    font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;transition:.15s}
+  .btn-post:hover{background:var(--red);box-shadow:0 0 22px rgba(225,6,0,.55)}
+  .btn-post svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .avatar{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;
+    background:linear-gradient(135deg,var(--red),#6d0300);border:2px solid #333;cursor:pointer}
+  .badge{position:absolute;top:4px;right:4px;background:var(--red);color:#fff;font-size:10px;font-weight:800;
+    min-width:17px;height:17px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
+
+  /* dropdown notificações / perfil */
+  .dropdown{position:fixed;top:calc(var(--top) + 6px);right:16px;width:min(360px,92vw);background:#181818;
+    border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.7);z-index:300;
+    padding:10px;display:none}
+  .dropdown.open{display:block}
+  .dropdown h3{font-size:15px;padding:8px 10px}
+  .notif{display:flex;gap:12px;padding:10px;border-radius:12px;align-items:flex-start}
+  .notif:hover{background:var(--card2)}
+  .notif .dot{width:9px;height:9px;border-radius:50%;background:var(--red2);flex:none;margin-top:6px}
+  .notif p{font-size:13.5px;line-height:1.4}
+  .notif small{color:var(--muted)}
+
+  /* ---------- Sidebar ---------- */
+  #sidebar{position:fixed;top:var(--top);left:0;bottom:0;width:var(--side);padding:16px 12px;z-index:150;
+    background:var(--bg);border-right:1px solid #161616;overflow-y:auto;transition:transform .2s}
+  aside nav{display:flex;flex-direction:column;gap:4px}
+  .side-item{display:flex;align-items:center;gap:16px;padding:12px 14px;border-radius:12px;font-size:15px;
+    font-weight:500;color:#e8e8e8;text-align:left;width:100%}
+  .side-item svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .side-item:hover{background:var(--card2)}
+  .side-item.active{background:linear-gradient(90deg,var(--red),#b00500);font-weight:700;
+    box-shadow:0 6px 20px rgba(225,6,0,.35)}
+  .side-sep{height:1px;background:var(--line);margin:14px 6px}
+  .side-title{font-size:12px;letter-spacing:1.5px;color:var(--muted);font-weight:700;padding:4px 14px 8px}
+  .side-chan{display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:12px;width:100%;text-align:left;font-size:14px}
+  .side-chan:hover{background:var(--card2)}
+  body.side-closed #sidebar{transform:translateX(-105%)}
+  body.side-closed main{margin-left:0}
+
+  /* ---------- Conteúdo ---------- */
+  main{margin-left:var(--side);padding-top:var(--top);transition:margin .2s;min-height:100vh}
+  .wrap{padding:0 26px 60px;max-width:1680px;margin:0 auto}
+
+  /* Hero */
+  .hero{position:relative;border-radius:0 0 22px 22px;overflow:hidden;min-height:340px;
+    display:flex;align-items:center;padding:44px 48px;margin:0 -26px 8px;
+    background:
+      radial-gradient(700px 380px at 12% 110%,rgba(225,6,0,.5),transparent 60%),
+      radial-gradient(900px 500px at 88% -20%,rgba(225,6,0,.28),transparent 60%),
+      linear-gradient(100deg,#050505 30%,#180404 62%,#050505);}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.025) 46px 47px)}
+  .hero-bike{position:absolute;left:-10px;bottom:-18px;width:min(430px,44vw);opacity:.95;filter:drop-shadow(0 0 26px rgba(225,6,0,.45))}
+  .hero-bike svg{width:100%;height:auto;display:block}
+  .hero-inner{position:relative;z-index:2;margin-left:min(360px,34vw)}
+  .crown{width:86px;margin-left:120px;transform:rotate(-4deg)}
+  .hero h1{font-size:clamp(54px,8.5vw,118px);line-height:.92;letter-spacing:1px}
+  .hero h1 .r{color:var(--red2);text-shadow:0 0 34px rgba(225,6,0,.55)}
+  .hero .selo{display:inline-block;margin-top:20px;background:var(--red);color:#fff;font-weight:900;
+    font-size:clamp(15px,2vw,23px);line-height:1.15;padding:10px 22px;transform:rotate(-2.5deg);
+    clip-path:polygon(2% 8%,98% 0,100% 88%,0 100%);text-align:center;letter-spacing:.4px}
+  .hero p.sub{margin-top:18px;color:#d8d8d8;font-size:16px;max-width:520px}
+  .hero .cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn-red{background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:13px 26px;font-size:15px}
+  .btn-red:hover{background:var(--red2);box-shadow:0 0 26px rgba(225,6,0,.6)}
+  .btn-ghost{border:1.5px solid #444;color:#fff;font-weight:700;border-radius:999px;padding:12px 24px;font-size:15px}
+  .btn-ghost:hover{border-color:#fff}
+
+  /* Seções e chips */
+  .section-head{display:flex;align-items:center;gap:12px;margin:34px 0 18px}
+  .section-head::before{content:"";width:5px;height:26px;background:var(--red);border-radius:3px}
+  .section-head h2{font-size:23px;font-weight:800}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .chip{background:#1c1c1c;border:1px solid #2b2b2b;color:#eee;border-radius:999px;padding:8px 16px;
+    font-size:13.5px;font-weight:600}
+  .chip:hover{background:#282828}
+  .chip.active{background:#fff;color:#000;border-color:#fff}
+
+  /* Cards de vídeo */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px 20px}
+  .card{cursor:pointer}
+  .thumb{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#1a1a1a}
+  .thumb .art{position:absolute;inset:0;transition:transform .35s}
+  .card:hover .art{transform:scale(1.06)}
+  .thumb .art::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.72)),
+               repeating-linear-gradient(115deg,transparent 0 34px,rgba(255,255,255,.04) 34px 35px)}
+  .thumb .bike{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:62%;z-index:1;
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+  .thumb .cat{position:absolute;left:12px;top:12px;z-index:2;background:rgba(0,0,0,.65);color:#fff;
+    font-size:11px;font-weight:800;letter-spacing:1px;padding:5px 10px;border-radius:999px;text-transform:uppercase}
+  .thumb .dur{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.82);color:#fff;
+    font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:7px}
+  .thumb .play{position:absolute;inset:0;z-index:3;display:grid;place-items:center;opacity:0;transition:.2s;
+    background:rgba(0,0,0,.35)}
+  .card:hover .play{opacity:1}
+  .play span{width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center;
+    box-shadow:0 0 30px rgba(225,6,0,.7)}
+  .play svg{width:24px;height:24px;fill:#fff;margin-left:3px}
+  .card-meta{display:flex;gap:12px;margin-top:13px}
+  .chan-ava{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-weight:900;font-size:15px;border:2px solid #2c2c2c}
+  .card h3{font-size:15.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden}
+  .card .sub{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
+  .card .sub .chan:hover{color:#fff}
+
+  /* Canais */
+  .chan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .chan-card{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:20px}
+  .chan-card .chan-ava{width:68px;height:68px;font-size:24px;border-color:var(--red)}
+  .chan-card h3{font-size:17px}
+  .chan-card p{color:var(--muted);font-size:13.5px;margin:3px 0 12px}
+  .btn-sub{background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:9px 20px;font-size:13.5px}
+  .btn-sub:hover{background:var(--red2)}
+  .btn-sub.on{background:#2a2a2a;color:#ddd}
+
+  /* Página assistir */
+  .watch{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;padding-top:26px}
+  .player{position:relative;aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden}
+  .player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .player .demo{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px}
+  .player .demo .bike{width:min(340px,60%);margin:0 auto 8px}
+  .player .demo p{color:#ddd;font-size:15px;max-width:440px}
+  .watch h1{font-size:clamp(20px,2.6vw,27px);font-weight:800;margin:18px 0 12px;line-height:1.3}
+  .watch-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .watch-bar .who{display:flex;align-items:center;gap:12px;margin-right:auto;cursor:pointer}
+  .watch-bar .who b{font-size:16px;display:block}
+  .watch-bar .who small{color:var(--muted)}
+  .pill{display:flex;align-items:center;gap:8px;background:#1e1e1e;border:1px solid #2b2b2b;
+    border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px}
+  .pill:hover{background:#2a2a2a}
+  .pill svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .pill.on{background:var(--red);border-color:var(--red)}
+  .desc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px;
+    font-size:14.5px;line-height:1.6;color:#e6e6e6;white-space:pre-wrap}
+  .desc b{color:#fff}
+  .comments{margin-top:30px}
+  .comments h2{font-size:18px;margin-bottom:18px}
+  .comment-form{display:flex;gap:12px;margin-bottom:24px}
+  .comment-form input{flex:1;background:transparent;border:none;border-bottom:1.5px solid #333;
+    padding:10px 2px;font-size:15px;outline:none}
+  .comment-form input:focus{border-color:var(--red)}
+  .comment{display:flex;gap:12px;margin-bottom:20px}
+  .comment .chan-ava{width:38px;height:38px;font-size:14px}
+  .comment b{font-size:13.5px}
+  .comment small{color:var(--muted);margin-left:8px}
+  .comment p{font-size:14.5px;margin-top:3px;line-height:1.5;color:#eee}
+  .related{display:flex;flex-direction:column;gap:16px}
+  .related h2{font-size:17px}
+  .rel-card{display:grid;grid-template-columns:168px 1fr;gap:12px;cursor:pointer}
+  .rel-card .thumb{border-radius:11px}
+  .rel-card h3{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rel-card .sub{color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.45}
+
+  /* Página de canal */
+  .chan-hero{margin:0 -26px;padding:52px 48px 34px;border-radius:0 0 22px 22px;
+    background:radial-gradient(800px 340px at 85% -30%,rgba(225,6,0,.4),transparent 60%),
+               linear-gradient(100deg,#070707,#1a0404 70%,#070707)}
+  .chan-hero .row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .chan-hero .chan-ava{width:118px;height:118px;font-size:44px;border:3px solid var(--red)}
+  .chan-hero h1{font-size:clamp(30px,4.5vw,46px);font-weight:900}
+  .chan-hero p{color:var(--muted);margin:6px 0 16px;font-size:15px}
+
+  /* Estados vazios */
+  .empty{text-align:center;padding:80px 20px;color:var(--muted)}
+  .empty .bike{width:190px;margin:0 auto 14px;opacity:.8}
+  .empty h2{color:#fff;font-size:22px;margin-bottom:8px}
+  .empty p{font-size:15px;margin-bottom:22px}
+
+  /* Modal upload */
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);z-index:400;
+    display:none;place-items:center;padding:18px}
+  .modal-bg.open{display:grid}
+  .modal{background:#161616;border:1px solid #2c2c2c;border-radius:22px;width:min(640px,100%);
+    max-height:92vh;overflow-y:auto;padding:28px}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .modal-head h2{font-size:22px;font-weight:900}
+  .modal-head h2 .r{color:var(--red2)}
+  .modal .hint{color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:20px}
+  .drop{border:2px dashed #3a3a3a;border-radius:16px;padding:30px 20px;text-align:center;cursor:pointer;transition:.15s}
+  .drop:hover,.drop.over{border-color:var(--red);background:rgba(225,6,0,.06)}
+  .drop svg{width:46px;height:46px;stroke:var(--red2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .drop b{display:block;margin:10px 0 4px;font-size:16px}
+  .drop small{color:var(--muted)}
+  .preview{margin-top:16px;display:none}
+  .preview video{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9}
+  .field{margin-top:18px}
+  .field label{display:block;font-size:13px;font-weight:700;letter-spacing:.4px;margin-bottom:8px;color:#ddd}
+  .field input,.field textarea,.field select{width:100%;background:#101010;border:1px solid #2e2e2e;
+    border-radius:12px;padding:13px 15px;font-size:15px;outline:none}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--red)}
+  .field textarea{resize:vertical;min-height:84px}
+  .or{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12.5px;font-weight:700;
+    letter-spacing:1.5px;margin:22px 0 4px}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:#2c2c2c}
+  .modal-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:26px}
+  .note{background:rgba(225,6,0,.09);border:1px solid rgba(225,6,0,.35);border-radius:12px;
+    padding:12px 15px;font-size:13px;line-height:1.55;color:#f3d9d8;margin-top:18px}
+
+  /* Toast */
+  #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#222;color:#fff;
+    border:1px solid #3a3a3a;border-left:4px solid var(--red);border-radius:12px;padding:14px 20px;
+    font-size:14.5px;font-weight:600;z-index:500;opacity:0;pointer-events:none;transition:.25s;
+    box-shadow:0 18px 44px rgba(0,0,0,.6);max-width:92vw;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* Barra inferior celular */
+  .bottom-nav{display:none}
+
+  footer{border-top:1px solid var(--line);padding:30px 26px;color:var(--muted);font-size:13.5px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer .brush{color:#fff;font-size:16px}
+  footer .brush .r{color:var(--red2)}
+
+  @media(max-width:1100px){
+    .watch{grid-template-columns:1fr}
+    .related{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+    .related h2{grid-column:1/-1}
+    .rel-card{grid-template-columns:1fr}
+  }
+  @media(max-width:860px){
+    :root{--side:0px}
+    #sidebar{display:none}
+    main{margin-left:0}
+    .wrap{padding:0 16px 110px}
+    .hero{margin:0 -16px 4px;padding:34px 22px;min-height:300px}
+    .hero-inner{margin-left:0}
+    .hero-bike{opacity:.28;width:300px}
+    .crown{margin-left:70px;width:64px}
+    .chan-hero{margin:0 -16px;padding:38px 22px 28px}
+    .search{display:none}
+    .search.mobile-open{display:flex;position:absolute;left:12px;right:12px;top:10px;z-index:5}
+    .btn-post{padding:9px 13px}
+    .btn-post .txt{display:none}
+    .grid{grid-template-columns:1fr}
+    .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:250;background:rgba(12,12,12,.97);
+      border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+    .bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+      font-size:10.5px;font-weight:600;color:#cfcfcf;padding:6px 0;border-radius:10px}
+    .bottom-nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .bottom-nav button.active{color:var(--red2)}
+    .bottom-nav .post-fab{width:46px;height:34px;border-radius:11px;background:var(--red);display:grid;place-items:center}
+    .bottom-nav .post-fab svg{stroke:#fff}
+    #toast{bottom:104px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="icon-btn" onclick="toggleSidebar()" aria-label="Menu">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="logo" onclick="go('inicio')">
+    <div class="logo-bike" id="logoBike"></div>
+    <div class="logo-text brush"><span class="w">GERA NO</span><br><span class="r">GRAU</span></div>
+  </div>
+  <form class="search" id="searchForm" onsubmit="return doSearch(event)">
+    <input id="searchInput" type="text" placeholder="Buscar vídeos, canais e conteúdos do grau..." autocomplete="off">
+    <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+  </form>
+  <button class="icon-btn" id="searchToggle" onclick="toggleMobileSearch()" aria-label="Buscar" style="display:none">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+  </button>
+  <button class="btn-post" onclick="openUpload()">
+    <svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></svg><span class="txt">Postar Vídeo</span>
+  </button>
+  <button class="icon-btn" onclick="toggleDropdown('notifDrop')" aria-label="Notificações">
+    <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+    <span class="badge" id="notifBadge">3</span>
+  </button>
+  <div class="avatar" onclick="toggleDropdown('profileDrop')" title="Meu canal">G</div>
+</header>
+
+<div class="dropdown" id="notifDrop">
+  <h3>Notificações</h3>
+  <div id="notifList"></div>
+</div>
+<div class="dropdown" id="profileDrop">
+  <h3>Meu Canal do Grau</h3>
+  <div class="notif" style="cursor:pointer" onclick="go('meus');closeDropdowns()"><p><b>Meus Vídeos</b><br><small>Vídeos que você postou</small></p></div>
+  <div class="notif" style="cursor:pointer" onclick="openUpload();closeDropdowns()"><p><b>Postar novo vídeo</b><br><small>Arquivo do aparelho ou link</small></p></div>
+  <div class="notif" style="cursor:pointer" onclick="go('historico');closeDropdowns()"><p><b>Histórico</b><br><small>O que você já assistiu</small></p></div>
+</div>
+
+<aside id="sidebar">
+  <nav id="sideNav"></nav>
+  <div class="side-sep"></div>
+  <div class="side-title">CANAIS</div>
+  <div id="sideChannels"></div>
+</aside>
+
+<main>
+  <div class="wrap" id="app"></div>
+  <footer>
+    <span class="brush">GERA NO <span class="r">GRAU</span></span>
+    <span>A nova plataforma do Grau MS — poste seu grau, fortaleça a família.</span>
+  </footer>
+</main>
+
+<nav class="bottom-nav" id="bottomNav"></nav>
+
+<!-- Modal: Postar Vídeo -->
+<div class="modal-bg" id="uploadBg" onclick="if(event.target===this)closeUpload()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Postar <span class="r">Vídeo</span></h2>
+      <button class="icon-btn" onclick="closeUpload()" aria-label="Fechar">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="hint">Mostra teu grau pra família! Envie o arquivo do aparelho ou cole um link do YouTube / MP4.</p>
+
+    <div class="drop" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <svg viewBox="0 0 24 24"><path d="M12 16V5M7 9.5 12 4.5l5 5"/><path d="M4 19h16"/></svg>
+      <b>Arraste o vídeo aqui ou toque para selecionar</b>
+      <small>MP4, WebM ou MOV do seu aparelho</small>
+    </div>
+    <input type="file" id="fileInput" accept="video/*" hidden>
+    <div class="preview" id="filePreview"><video id="previewVideo" controls playsinline></video></div>
+
+    <div class="or">OU COLE UM LINK</div>
+    <div class="field" style="margin-top:10px">
+      <input id="upLink" type="url" placeholder="https://youtube.com/watch?v=... ou link direto .mp4">
+    </div>
+
+    <div class="field">
+      <label for="upTitle">Título do vídeo *</label>
+      <input id="upTitle" type="text" maxlength="100" placeholder="Ex.: Grau na quebrada com a família 🔥">
+    </div>
+    <div class="field">
+      <label for="upDesc">Descrição</label>
+      <textarea id="upDesc" placeholder="Conta como foi o rolê, marca a galera, cidade, moto..."></textarea>
+    </div>
+    <div class="field">
+      <label for="upCat">Categoria</label>
+      <select id="upCat">
+        <option>Grau</option><option>Rolezinho</option><option>Encontros</option>
+        <option>Quebrada</option><option>Noturno</option><option>Manobras</option>
+      </select>
+    </div>
+
+    <div class="note">Por enquanto, vídeo enviado como <b>arquivo</b> fica só nesta sessão do navegador.
+    Vídeo postado por <b>link</b> fica salvo. Quando o Supabase entrar, o arquivo vai direto pra nuvem e fica pra todo mundo.</div>
+
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeUpload()">Cancelar</button>
+      <button class="btn-red" onclick="publishVideo()">Publicar vídeo</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ================================================================
+   GERA NO GRAU — app
+   Camada de dados isolada no objeto DB (logo abaixo).
+   TODO SUPABASE: quando integrar, troque o corpo das funções do
+   DB por chamadas ao Supabase (ver README.md). A interface inteira
+   só conversa com o DB — nada mais precisa mudar.
+   ================================================================ */
+
+/* ---------- Ícones / arte SVG ---------- */
+const I = {
+  home:'<svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>',
+  fire:'<svg viewBox="0 0 24 24"><path d="M12 3c1 3-2 4.5-2 7a2 2 0 0 0 4 0c0-1-.5-1.8-.5-1.8S17 10 17 14a5 5 0 0 1-10 0c0-5 4-7 5-11Z"/></svg>',
+  subs:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="m10 11 5 2.5-5 2.5Z"/></svg>',
+  mine:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5Z"/></svg>',
+  hist:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.3 5.7"/><path d="M4 20v-5h5"/><path d="M12 8v4l3 2"/></svg>',
+  later:'<svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4Z"/></svg>',
+  like:'<svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9ZM7 11l4.2-7.2c1.6 0 2.6 1.1 2.4 2.7L13 10h6.2c1.2 0 2 1 1.8 2.1l-.9 5.4c-.2 1.4-1.4 2.5-2.8 2.5H7"/></svg>',
+  dislike:'<svg viewBox="0 0 24 24" style="transform:scaleY(-1)"><path d="M7 11v9H4v-9ZM7 11l4.2-7.2c1.6 0 2.6 1.1 2.4 2.7L13 10h6.2c1.2 0 2 1 1.8 2.1l-.9 5.4c-.2 1.4-1.4 2.5-2.8 2.5H7"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M13 5.5 20 12l-7 6.5v-4C7 14.5 4.5 17 3 20c0-7 3.5-11 10-11.5Z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg>'
+};
+/* Moto empinando desenhada em SVG (silhueta simples) */
+function bikeSVG(color){
+  return `<svg class="bike" viewBox="0 0 220 150" fill="none" aria-hidden="true">
+    <circle cx="52" cy="118" r="27" stroke="${color}" stroke-width="9"/>
+    <circle cx="52" cy="118" r="7" fill="${color}"/>
+    <circle cx="168" cy="52" r="27" stroke="${color}" stroke-width="9"/>
+    <circle cx="168" cy="52" r="7" fill="${color}"/>
+    <path d="M52 118 96 84l30-6 42-26" stroke="${color}" stroke-width="10" stroke-linecap="round"/>
+    <path d="M96 84l-14-26 34-8 22 30" stroke="${color}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M82 58l-16 6" stroke="${color}" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="118" cy="26" r="13" fill="${color}"/>
+    <path d="M112 38 96 62l26 14" stroke="${color}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+const crownSVG = `<svg class="crown" viewBox="0 0 100 62" fill="none" aria-hidden="true">
+  <path d="M8 52 4 16l24 16L50 8l22 24 24-16-4 36Z" stroke="#ff1e14" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M10 58h80" stroke="#ff1e14" stroke-width="6" stroke-linecap="round"/></svg>`;
+
+/* ---------- Dados iniciais (vitrine) ---------- */
+const CATEGORIES = ['Todos','Grau','Rolezinho','Encontros','Quebrada','Noturno','Manobras'];
+const seedChannels = [
+  {id:'grau-ms',      name:'Grau MS',        subs:48000, hue:0},
+  {id:'familia',      name:'Família do Grau',subs:26000, hue:24},
+  {id:'mlk',          name:'MLK do Grau',    subs:19000, hue:210},
+  {id:'comunicacao',  name:'Grau Comunicação',subs:52000,hue:45},
+  {id:'me',           name:'Meu Canal do Grau',subs:128, hue:0}
+];
+const seedVideos = [
+  {id:'v1', title:'Grau na Quebrada - MS 🔥', channelId:'grau-ms', views:12000, age:'há 2 dias', dur:'4:32', cat:'Quebrada', hue:18, likes:1840,
+   desc:'Aquele grau respeitado na quebrada, com a família toda reunida. MS representou! 🔥'},
+  {id:'v2', title:'Rolezinho do Grau MS 👑', channelId:'familia', views:28000, age:'há 4 dias', dur:'7:18', cat:'Rolezinho', hue:200, likes:3900,
+   desc:'Rolezinho completo da família do grau pelas ruas da cidade. Só quem vive sabe.'},
+  {id:'v3', title:'Só Grau Brabo! 🔥', channelId:'mlk', views:9400, age:'há 1 dia', dur:'3:11', cat:'Grau', hue:130, likes:1500,
+   desc:'Só grau brabo, sem corte. Comenta aí qual foi o mais insano!'},
+  {id:'v4', title:'Encontro do Grau MS', channelId:'comunicacao', views:35000, age:'há 5 dias', dur:'6:20', cat:'Encontros', hue:265, likes:4700,
+   desc:'Cobertura completa do encontro: chegada da galera, manobras e aquela energia que só o grau tem.'},
+  {id:'v5', title:'Grau Noturno na Avenida 🌙', channelId:'grau-ms', views:18700, age:'há 3 dias', dur:'5:04', cat:'Noturno', hue:235, likes:2600,
+   desc:'Quando a cidade dorme, a família acelera. Grau noturno com respeito e capacete sempre.'},
+  {id:'v6', title:'Manobra Nova: Zerinho no Grau', channelId:'mlk', views:7600, age:'há 6 horas', dur:'2:47', cat:'Manobras', hue:330, likes:980,
+   desc:'Treinando a manobra nova até sair limpa. Deixa o like pra fortalecer!'},
+  {id:'v7', title:'Domingão de Rolezinho em Família', channelId:'familia', views:15200, age:'há 1 semana', dur:'8:31', cat:'Rolezinho', hue:95, likes:2100,
+   desc:'Domingo é dia de reunir a família e sair pro rolê. Vem com a gente!'},
+  {id:'v8', title:'Grau de CG na Subida 😱', channelId:'comunicacao', views:22100, age:'há 2 dias', dur:'3:58', cat:'Grau', hue:45, likes:3100,
+   desc:'CGzinha subindo no grau onde muita moto grande não sobe. Respeita!'},
+  {id:'v9', title:'Encontro Beneficente do Grau', channelId:'familia', views:11800, age:'há 1 semana', dur:'9:12', cat:'Encontros', hue:160, likes:2900,
+   desc:'Grau também é solidariedade: arrecadação de alimentos com a família toda.'},
+  {id:'v10', title:'Quebrada Representa: Grau em Dupla', channelId:'grau-ms', views:9900, age:'há 4 dias', dur:'4:05', cat:'Quebrada', hue:280, likes:1340,
+   desc:'Grau em dupla sincronizado na quebrada. Marca teu parceiro de rolê!'},
+  {id:'v11', title:'Pôr do Sol + Grau = Perfeição', channelId:'mlk', views:26400, age:'há 3 dias', dur:'5:44', cat:'Grau', hue:15, likes:4200,
+   desc:'Aquele fim de tarde dourado com o grau mais bonito do MS.'},
+  {id:'v12', title:'Madrugada do Grau: Último Rolê', channelId:'comunicacao', views:8300, age:'há 12 horas', dur:'6:02', cat:'Noturno', hue:190, likes:1100,
+   desc:'Fechando a madrugada com chave de ouro. Até o próximo rolê, família!'}
+];
+const seedComments = {
+  v1:[{name:'Rafa do Grau', text:'Esse grau na quebrada foi insano demais 🔥', age:'há 1 dia'},
+      {name:'Luh MS', text:'Família reunida é outro nível!', age:'há 20 horas'}],
+  v4:[{name:'Pedro244', text:'Eu tava lá! Melhor encontro do ano 👑', age:'há 4 dias'}]
+};
+const seedNotifs = [
+  {text:'<b>Grau MS</b> postou: Grau Noturno na Avenida 🌙', age:'há 2 horas'},
+  {text:'<b>MLK do Grau</b> postou: Manobra Nova: Zerinho no Grau', age:'há 6 horas'},
+  {text:'<b>Grau Comunicação</b> está em alta no Em Alta 🔥', age:'há 1 dia'}
+];
+
+/* ================================================================
+   DB — camada de dados (localStorage hoje, Supabase amanhã)
+   ================================================================ */
+const DB = {
+  KEY:'geraNoGrau.v1',
+  state:null,
+  sessionVideos:[],           // vídeos de arquivo (só nesta sessão)
+  objectUrls:{},              // id -> object URL do arquivo
+  load(){
+    try{ this.state = JSON.parse(localStorage.getItem(this.KEY)) || null; }catch(e){ this.state = null; }
+    if(!this.state) this.state = {customVideos:[], reactions:{}, subs:[], watchLater:[], history:[], comments:{}, extraViews:{}};
+    return this.state;
+  },
+  save(){ try{ localStorage.setItem(this.KEY, JSON.stringify(this.state)); }catch(e){} },
+
+  /* TODO SUPABASE: select em `videos` join `channels`, order by created_at desc */
+  listVideos(){ return [...this.sessionVideos, ...this.state.customVideos, ...seedVideos]; },
+  getVideo(id){ return this.listVideos().find(v=>v.id===id); },
+  /* TODO SUPABASE: select em `channels` */
+  listChannels(){ return seedChannels.filter(c=>c.id!=='me'); },
+  getChannel(id){ return seedChannels.find(c=>c.id===id); },
+
+  /* TODO SUPABASE: upload no bucket `videos` + insert em `videos` */
+  createVideo(v, file){
+    if(file){ this.sessionVideos.unshift(v); this.objectUrls[v.id] = URL.createObjectURL(file); }
+    else { this.state.customVideos.unshift(v); this.save(); }
+    return v;
+  },
+  /* TODO SUPABASE: upsert/delete em `likes` */
+  setReaction(videoId, reaction){
+    if(this.state.reactions[videoId]===reaction) delete this.state.reactions[videoId];
+    else this.state.reactions[videoId]=reaction;
+    this.save();
+  },
+  /* TODO SUPABASE: insert/delete em `subscriptions` */
+  toggleSub(channelId){
+    const i=this.state.subs.indexOf(channelId);
+    if(i>=0) this.state.subs.splice(i,1); else this.state.subs.push(channelId);
+    this.save(); return i<0;
+  },
+  /* TODO SUPABASE: insert/delete em `watch_later` */
+  toggleWatchLater(videoId){
+    const i=this.state.watchLater.indexOf(videoId);
+    if(i>=0) this.state.watchLater.splice(i,1); else this.state.watchLater.push(videoId);
+    this.save(); return i<0;
+  },
+  /* TODO SUPABASE: upsert em `history` + rpc de incremento de views */
+  addHistory(videoId){
+    this.state.history = [videoId, ...this.state.history.filter(id=>id!==videoId)].slice(0,60);
+    this.state.extraViews[videoId]=(this.state.extraViews[videoId]||0)+1;
+    this.save();
+  },
+  /* TODO SUPABASE: select/insert em `comments` */
+  listComments(videoId){ return [...(this.state.comments[videoId]||[]), ...(seedComments[videoId]||[])]; },
+  addComment(videoId, text){
+    (this.state.comments[videoId] = this.state.comments[videoId]||[])
+      .unshift({name:'Você', text, age:'agora'});
+    this.save();
+  }
+};
+DB.load();
+
+/* ---------- Estado da tela ---------- */
+let view='inicio', category='Todos', query='', currentVideoId=null, currentChannelId=null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmt(n){
+  if(n>=1e6) return (n/1e6).toFixed(1).replace('.',',').replace(',0','')+' mi';
+  if(n>=1e3) return (n/1e3).toFixed(1).replace('.',',').replace(',0','')+' mil';
+  return String(n);
+}
+const viewsOf = v => v.views + (DB.state.extraViews[v.id]||0);
+const isSub = id => DB.state.subs.includes(id);
+let toastTimer;
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ---------- Componentes ---------- */
+function avaHTML(channel, extraStyle=''){
+  const ini = channel.name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  return `<div class="chan-ava" style="${extraStyle}background:linear-gradient(135deg,hsl(${channel.hue} 85% 42%),hsl(${channel.hue} 85% 20%))">${ini}</div>`;
+}
+function thumbHTML(v){
+  return `<div class="thumb">
+    <div class="art" style="background:
+      radial-gradient(420px 220px at 80% 0%,hsl(${v.hue} 90% 45% / .85),transparent 65%),
+      linear-gradient(135deg,hsl(${v.hue} 70% 26%),#0c0c0c 72%)"></div>
+    ${bikeSVG('rgba(255,255,255,.92)')}
+    <span class="cat">${esc(v.cat)}</span>
+    <span class="dur">${esc(v.dur)}</span>
+    <div class="play"><span>${I.play}</span></div>
+  </div>`;
+}
+function cardHTML(v){
+  const c = DB.getChannel(v.channelId);
+  return `<article class="card" onclick="openVideo('${v.id}')">
+    ${thumbHTML(v)}
+    <div class="card-meta">
+      <div onclick="event.stopPropagation();openChannel('${c.id}')">${avaHTML(c)}</div>
+      <div>
+        <h3>${esc(v.title)}</h3>
+        <p class="sub"><span class="chan" onclick="event.stopPropagation();openChannel('${c.id}')">${esc(c.name)}</span><br>
+        ${fmt(viewsOf(v))} visualizações • ${esc(v.age)}</p>
+      </div>
+    </div>
+  </article>`;
+}
+function relCardHTML(v){
+  const c = DB.getChannel(v.channelId);
+  return `<article class="rel-card" onclick="openVideo('${v.id}')">
+    ${thumbHTML(v)}
+    <div><h3>${esc(v.title)}</h3>
+    <p class="sub">${esc(c.name)}<br>${fmt(viewsOf(v))} visualizações • ${esc(v.age)}</p></div>
+  </article>`;
+}
+function subBtnHTML(channelId){
+  const on = isSub(channelId);
+  return `<button class="btn-sub ${on?'on':''}" onclick="event.stopPropagation();toggleSub('${channelId}')">${on?'Inscrito ✓':'Inscrever-se'}</button>`;
+}
+function chanCardHTML(c){
+  return `<div class="chan-card">
+    <div onclick="openChannel('${c.id}')" style="cursor:pointer">${avaHTML(c)}</div>
+    <div>
+      <h3 onclick="openChannel('${c.id}')" style="cursor:pointer">${esc(c.name)}</h3>
+      <p>${fmt(c.subs + (isSub(c.id)?1:0))} inscritos</p>
+      ${subBtnHTML(c.id)}
+    </div>
+  </div>`;
+}
+function emptyHTML(title, text, btn){
+  return `<div class="empty">${bikeSVG('#e10600')}<h2>${title}</h2><p>${text}</p>${btn||''}</div>`;
+}
+
+/* ---------- Telas ---------- */
+function heroHTML(){
+  return `<section class="hero">
+    <div class="hero-bike">${bikeSVG('#ffffff')}</div>
+    <div class="hero-inner">
+      ${crownSVG}
+      <h1 class="brush">GERA NO<br><span class="r">GRAU</span></h1>
+      <span class="selo">A NOVA PLATAFORMA<br>DO GRAU MS</span>
+      <p class="sub">Poste seu grau, fortaleça a família e apareça pra todo o MS. Rolezinho, encontro, quebrada — aqui é o seu lugar.</p>
+      <div class="cta">
+        <button class="btn-red" onclick="openUpload()">Postar meu vídeo</button>
+        <button class="btn-ghost" onclick="go('alta')">Ver Em Alta 🔥</button>
+      </div>
+    </div>
+  </section>`;
+}
+function renderHome(){
+  let videos = DB.listVideos();
+  if(category!=='Todos') videos = videos.filter(v=>v.cat===category);
+  return heroHTML() + `
+    <div class="section-head"><h2>Vídeos em Destaque</h2></div>
+    <div class="chips">${CATEGORIES.map(c=>
+      `<button class="chip ${c===category?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join('')}
+    </div>
+    ${videos.length
+      ? `<div class="grid">${videos.map(cardHTML).join('')}</div>`
+      : emptyHTML('Nada por aqui ainda','Nenhum vídeo nessa categoria. Seja o primeiro a postar!',
+          `<button class="btn-red" onclick="openUpload()">Postar vídeo</button>`)}
+    <div class="section-head"><h2>Canais em Destaque</h2></div>
+    <div class="chan-grid">${DB.listChannels().map(chanCardHTML).join('')}</div>`;
+}
+function listScreen(title, videos, emptyTitle, emptyText){
+  return `<div class="section-head"><h2>${title}</h2></div>` +
+    (videos.length
+      ? `<div class="grid">${videos.map(cardHTML).join('')}</div>`
+      : emptyHTML(emptyTitle, emptyText, `<button class="btn-red" onclick="go('inicio')">Explorar vídeos</button>`));
+}
+function renderWatch(){
+  const v = DB.getVideo(currentVideoId);
+  if(!v) return emptyHTML('Vídeo não encontrado','Ele pode ter sido removido ou era de uma sessão anterior.',
+    `<button class="btn-red" onclick="go('inicio')">Voltar pro início</button>`);
+  const c = DB.getChannel(v.channelId);
+  const reaction = DB.state.reactions[v.id];
+  const saved = DB.state.watchLater.includes(v.id);
+  const yt = youtubeId(v.url);
+  let player;
+  if(DB.objectUrls[v.id]) player = `<video src="${DB.objectUrls[v.id]}" controls autoplay playsinline></video>`;
+  else if(yt) player = `<iframe src="https://www.youtube.com/embed/${yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  else if(v.url && /\.mp4($|\?)/i.test(v.url)) player = `<video src="${esc(v.url)}" controls autoplay playsinline></video>`;
+  else player = `<div class="demo" style="background:radial-gradient(600px 320px at 80% 0%,hsl(${v.hue} 90% 40% / .8),transparent 65%),linear-gradient(135deg,hsl(${v.hue} 70% 22%),#0a0a0a 75%)">
+      <div>${bikeSVG('#fff')}
+      <p><b>Vídeo de vitrine.</b><br>Poste o seu pelo botão <b>Postar Vídeo</b> — por arquivo ou link — e ele toca aqui no player.</p>
+      <button class="btn-red" style="margin-top:16px" onclick="openUpload()">Postar meu vídeo</button></div></div>`;
+  const comments = DB.listComments(v.id);
+  const related = DB.listVideos().filter(x=>x.id!==v.id)
+    .sort((a,b)=>(b.cat===v.cat)-(a.cat===v.cat) || viewsOf(b)-viewsOf(a)).slice(0,8);
+  return `<div class="watch">
+    <div>
+      <div class="player">${player}</div>
+      <h1>${esc(v.title)}</h1>
+      <div class="watch-bar">
+        <div class="who" onclick="openChannel('${c.id}')">${avaHTML(c)}
+          <span><b>${esc(c.name)}</b><small>${fmt(c.subs + (isSub(c.id)?1:0))} inscritos</small></span>
+        </div>
+        ${c.id!=='me' ? subBtnHTML(c.id) : ''}
+        <button class="pill ${reaction==='like'?'on':''}" onclick="react('${v.id}','like')">${I.like} ${fmt(v.likes + (reaction==='like'?1:0))}</button>
+        <button class="pill ${reaction==='dislike'?'on':''}" onclick="react('${v.id}','dislike')" aria-label="Não gostei">${I.dislike}</button>
+        <button class="pill ${saved?'on':''}" onclick="toggleLater('${v.id}')">${I.later} ${saved?'Salvo':'Assistir depois'}</button>
+        <button class="pill" onclick="shareVideo('${v.id}')">${I.share} Compartilhar</button>
+      </div>
+      <div class="desc"><b>${fmt(viewsOf(v))} visualizações • ${esc(v.age)} • ${esc(v.cat)}</b>\n${esc(v.desc||'Sem descrição.')}</div>
+      <section class="comments">
+        <h2>${comments.length} comentário${comments.length===1?'':'s'}</h2>
+        <form class="comment-form" onsubmit="return postComment(event,'${v.id}')">
+          <div class="avatar" style="cursor:default">G</div>
+          <input id="commentInput" type="text" maxlength="300" placeholder="Comenta aí, família...">
+          <button class="btn-red" type="submit" style="padding:10px 20px">Comentar</button>
+        </form>
+        ${comments.map(cm=>`<div class="comment">
+          <div class="chan-ava" style="background:linear-gradient(135deg,#e10600,#5c0200)">${esc(cm.name[0]||'G')}</div>
+          <div><b>${esc(cm.name)}</b><small>${esc(cm.age)}</small><p>${esc(cm.text)}</p></div>
+        </div>`).join('') || '<p style="color:var(--muted)">Seja o primeiro a comentar 🔥</p>'}
+      </section>
+    </div>
+    <aside class="related" style="position:static;width:auto;padding:0;border:none;background:none">
+      <h2>A seguir</h2>
+      ${related.map(relCardHTML).join('')}
+    </aside>
+  </div>`;
+}
+function renderChannel(){
+  const c = DB.getChannel(currentChannelId);
+  if(!c) return emptyHTML('Canal não encontrado','Esse canal não existe (ainda).');
+  const videos = DB.listVideos().filter(v=>v.channelId===c.id);
+  const totalViews = videos.reduce((s,v)=>s+viewsOf(v),0);
+  return `<section class="chan-hero"><div class="row">
+      ${avaHTML(c)}
+      <div>
+        <h1>${esc(c.name)}</h1>
+        <p>${fmt(c.subs + (isSub(c.id)?1:0))} inscritos • ${videos.length} vídeo${videos.length===1?'':'s'} • ${fmt(totalViews)} visualizações</p>
+        ${c.id!=='me' ? subBtnHTML(c.id) : `<button class="btn-red" onclick="openUpload()">Postar vídeo</button>`}
+      </div>
+    </div></section>
+    <div class="section-head"><h2>Vídeos do canal</h2></div>
+    ${videos.length ? `<div class="grid">${videos.map(cardHTML).join('')}</div>`
+      : emptyHTML('Nenhum vídeo ainda','Quando esse canal postar, aparece aqui.')}
+    <div class="section-head"><h2>Outros canais em destaque</h2></div>
+    <div class="chan-grid">${DB.listChannels().filter(x=>x.id!==c.id).map(chanCardHTML).join('')}</div>`;
+}
+function renderSearch(){
+  const q = query.toLowerCase();
+  const videos = DB.listVideos().filter(v=>{
+    const c = DB.getChannel(v.channelId);
+    return (v.title+' '+v.cat+' '+(c?c.name:'')).toLowerCase().includes(q);
+  });
+  const channels = DB.listChannels().filter(c=>c.name.toLowerCase().includes(q));
+  return `<div class="section-head"><h2>Resultados para “${esc(query)}”</h2></div>` +
+    (channels.length ? `<div class="chan-grid" style="margin-bottom:30px">${channels.map(chanCardHTML).join('')}</div>` : '') +
+    (videos.length ? `<div class="grid">${videos.map(cardHTML).join('')}</div>`
+      : emptyHTML('Nada encontrado','Tenta outro termo — ou posta você esse vídeo!',
+          `<button class="btn-red" onclick="openUpload()">Postar vídeo</button>`));
+}
+function render(){
+  const app = $('app');
+  const all = DB.listVideos();
+  if(view==='inicio') app.innerHTML = renderHome();
+  else if(view==='alta') app.innerHTML = listScreen('Em Alta 🔥',
+    [...all].sort((a,b)=>viewsOf(b)-viewsOf(a)), 'Nada em alta ainda','Posta um vídeo e bota ele no topo!');
+  else if(view==='inscricoes') app.innerHTML = listScreen('Inscrições',
+    all.filter(v=>isSub(v.channelId)), 'Você ainda não segue nenhum canal',
+    'Inscreva-se nos canais em destaque pra ver os vídeos deles aqui.');
+  else if(view==='meus') app.innerHTML = listScreen('Meus Vídeos',
+    all.filter(v=>v.channelId==='me'), 'Você ainda não postou nada',
+    'Bora mostrar teu grau pra família?');
+  else if(view==='historico') app.innerHTML = listScreen('Histórico',
+    DB.state.history.map(id=>DB.getVideo(id)).filter(Boolean),
+    'Histórico vazio','Os vídeos que você assistir aparecem aqui.');
+  else if(view==='depois') app.innerHTML = listScreen('Assistir Depois',
+    DB.state.watchLater.map(id=>DB.getVideo(id)).filter(Boolean),
+    'Nada salvo ainda','Toque em “Assistir depois” num vídeo pra guardar aqui.');
+  else if(view==='curtidos') app.innerHTML = listScreen('Vídeos Curtidos',
+    all.filter(v=>DB.state.reactions[v.id]==='like'),
+    'Nenhum like ainda','Curta os vídeos brabos e eles ficam aqui.');
+  else if(view==='assistir') app.innerHTML = renderWatch();
+  else if(view==='canal') app.innerHTML = renderChannel();
+  else if(view==='busca') app.innerHTML = renderSearch();
+  renderNav();
+  window.scrollTo({top:0});
+}
+
+/* ---------- Navegação ---------- */
+const NAV = [
+  {id:'inicio',    label:'Início',          icon:I.home},
+  {id:'alta',      label:'Em Alta',         icon:I.fire},
+  {id:'inscricoes',label:'Inscrições',      icon:I.subs},
+  {id:'meus',      label:'Meus Vídeos',     icon:I.mine},
+  {id:'historico', label:'Histórico',       icon:I.hist},
+  {id:'depois',    label:'Assistir Depois', icon:I.later},
+  {id:'curtidos',  label:'Vídeos Curtidos', icon:I.like}
+];
+function renderNav(){
+  $('sideNav').innerHTML = NAV.map(n=>
+    `<button class="side-item ${view===n.id?'active':''}" onclick="go('${n.id}')">${n.icon}${n.label}</button>`).join('');
+  $('sideChannels').innerHTML = DB.listChannels().map(c=>
+    `<button class="side-chan" onclick="openChannel('${c.id}')">${avaHTML(c,'width:32px;height:32px;font-size:12px;')}<span>${esc(c.name)}</span></button>`).join('');
+  const bottom = [
+    {id:'inicio',label:'Início',icon:I.home},
+    {id:'alta',label:'Em Alta',icon:I.fire},
+    {id:'postar',label:'Postar',icon:I.plus},
+    {id:'inscricoes',label:'Inscrições',icon:I.subs},
+    {id:'meus',label:'Meus Vídeos',icon:I.mine}
+  ];
+  $('bottomNav').innerHTML = bottom.map(n=> n.id==='postar'
+    ? `<button onclick="openUpload()"><span class="post-fab">${I.plus}</span>${n.label}</button>`
+    : `<button class="${view===n.id?'active':''}" onclick="go('${n.id}')">${n.icon}${n.label}</button>`).join('');
+}
+function go(v){ view=v; closeDropdowns(); render(); }
+function setCategory(c){ category=c; render(); }
+function openVideo(id){
+  currentVideoId=id; view='assistir';
+  DB.addHistory(id);
+  render();
+}
+function openChannel(id){ currentChannelId=id; view='canal'; closeDropdowns(); render(); }
+function doSearch(e){
+  e.preventDefault();
+  query = $('searchInput').value.trim();
+  if(!query){ go('inicio'); return false; }
+  view='busca'; render();
+  return false;
+}
+function toggleSidebar(){
+  if(window.innerWidth<=860){ document.body.classList.toggle('side-closed'); return; }
+  document.body.classList.toggle('side-closed');
+}
+function toggleMobileSearch(){
+  const f=$('searchForm'); f.classList.toggle('mobile-open');
+  if(f.classList.contains('mobile-open')) $('searchInput').focus();
+}
+function syncSearchToggle(){
+  $('searchToggle').style.display = window.innerWidth<=860 ? 'grid' : 'none';
+  if(window.innerWidth>860) $('searchForm').classList.remove('mobile-open');
+}
+window.addEventListener('resize', syncSearchToggle);
+
+/* ---------- Interações ---------- */
+function toggleSub(channelId){
+  const now = DB.toggleSub(channelId);
+  const c = DB.getChannel(channelId);
+  toast(now ? `Inscrito em ${c.name} 🔥` : `Inscrição cancelada em ${c.name}`);
+  render();
+}
+function react(videoId, reaction){
+  DB.setReaction(videoId, reaction);
+  render();
+}
+function toggleLater(videoId){
+  const now = DB.toggleWatchLater(videoId);
+  toast(now ? 'Salvo em Assistir Depois' : 'Removido de Assistir Depois');
+  render();
+}
+async function shareVideo(videoId){
+  const v = DB.getVideo(videoId);
+  const text = `${v.title} — no GERA NO GRAU`;
+  const url = location.href.split('#')[0] + '#video=' + videoId;
+  try{
+    if(navigator.share){ await navigator.share({title:'GERA NO GRAU', text, url}); return; }
+    await navigator.clipboard.writeText(url);
+    toast('Link copiado! Manda pra família 🔥');
+  }catch(e){ toast('Não consegui copiar — copia o link da barra de endereço'); }
+}
+function postComment(e, videoId){
+  e.preventDefault();
+  const input = $('commentInput');
+  const text = input.value.trim();
+  if(!text) return false;
+  DB.addComment(videoId, text);
+  render();
+  toast('Comentário postado!');
+  return false;
+}
+
+/* ---------- Notificações ---------- */
+let notifs = [...seedNotifs];
+function renderNotifs(){
+  $('notifList').innerHTML = notifs.map(n=>
+    `<div class="notif"><span class="dot"></span><p>${n.text}<br><small>${n.age}</small></p></div>`).join('')
+    || '<p style="padding:10px;color:var(--muted)">Nenhuma notificação.</p>';
+  $('notifBadge').style.display = notifs.length ? 'grid' : 'none';
+  $('notifBadge').textContent = notifs.length;
+}
+function toggleDropdown(id){
+  const el=$(id), was=el.classList.contains('open');
+  closeDropdowns();
+  if(!was){
+    el.classList.add('open');
+    if(id==='notifDrop'){ renderNotifs(); setTimeout(()=>{ $('notifBadge').style.display='none'; },600); }
+  }
+}
+function closeDropdowns(){ document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open')); }
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.dropdown') && !e.target.closest('header')) closeDropdowns();
+});
+
+/* ---------- Upload ---------- */
+let pendingFile=null, pendingDuration='--:--';
+function openUpload(){ $('uploadBg').classList.add('open'); }
+function closeUpload(){ $('uploadBg').classList.remove('open'); }
+function youtubeId(url){
+  if(!url) return null;
+  const m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+  return m ? m[1] : null;
+}
+function setFile(file){
+  if(!file) return;
+  if(!file.type.startsWith('video/')){ toast('Esse arquivo não é um vídeo 😅'); return; }
+  pendingFile=file;
+  const pv=$('previewVideo');
+  pv.src=URL.createObjectURL(file);
+  $('filePreview').style.display='block';
+  pv.onloadedmetadata=()=>{
+    const s=Math.round(pv.duration||0);
+    pendingDuration = Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  };
+  if(!$('upTitle').value) $('upTitle').value = file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+  toast('Vídeo selecionado! Agora é só publicar 🔥');
+}
+$('fileInput').addEventListener('change', e=>setFile(e.target.files[0]));
+const dz=$('dropZone');
+['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over');}));
+dz.addEventListener('drop', e=>setFile(e.dataTransfer.files[0]));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeUpload(); closeDropdowns(); } });
+
+function publishVideo(){
+  const title=$('upTitle').value.trim();
+  const link=$('upLink').value.trim();
+  if(!pendingFile && !link){ toast('Seleciona um arquivo ou cola um link primeiro 🏍️'); return; }
+  if(link && !youtubeId(link) && !/\.mp4($|\?)/i.test(link)){
+    toast('Link não reconhecido — usa YouTube ou MP4 direto'); return;
+  }
+  if(!title){ toast('Dá um título brabo pro vídeo!'); $('upTitle').focus(); return; }
+  const v={
+    id:'u'+Date.now(),
+    title,
+    desc:$('upDesc').value.trim(),
+    cat:$('upCat').value,
+    channelId:'me',
+    views:0, likes:0, age:'agora', dur: pendingFile?pendingDuration:'--:--',
+    hue: Math.floor(Math.random()*360),
+    url: link || null
+  };
+  DB.createVideo(v, pendingFile);
+  notifs.unshift({text:`<b>Você</b> postou: ${esc(title)}`, age:'agora'});
+  /* limpa o formulário */
+  pendingFile=null; pendingDuration='--:--';
+  $('fileInput').value=''; $('upLink').value=''; $('upTitle').value=''; $('upDesc').value='';
+  $('filePreview').style.display='none'; $('previewVideo').removeAttribute('src');
+  closeUpload();
+  toast('Vídeo publicado no GERA NO GRAU! 🔥');
+  openVideo(v.id);
+}
+
+/* ---------- Boot ---------- */
+$('logoBike').innerHTML = bikeSVG('#ff1e14');
+renderNotifs();
+syncSearchToggle();
+const hashVideo = location.hash.match(/video=([\w-]+)/);
+if(hashVideo && DB.getVideo(hashVideo[1])) openVideo(hashVideo[1]);
+else render();
+if(window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.url){
+  console.info('[GERA NO GRAU] Supabase configurado — troque as funções do DB pelas chamadas (ver README).');
+}
+</script>
+</body>
+</html>
