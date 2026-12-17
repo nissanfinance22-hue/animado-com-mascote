@@ -1,24 +1,10 @@
-# Animado com Mascote
+# CANA & CIA — Gestão de vendas (demonstrativo)
 
-referencia anexada na img ..  e mascote em gif animado vc pode por tbm... SIMBORA FAZ ISSSO LINDO TEMOS TUDO JA AI
+Sistema demonstrativo funcional para salgaderia + caldo de cana:
+controle de hoje (entradas, saídas, saldo, copos vendidos), estoque de
+salgados, caldo de cana por slot de 50 copos, cozinha com fila de lotes
+(aguardando → preparando → pronto entra no estoque), pacotes rápidos
++25/+50, vendas com quem vendeu e hora, entradas e saídas, relatório do dia.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/3803d6b6-8aa1-4500-b481-c3ffeaad783c).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Página única (`index.html`), sem dependências. Os dados da demonstração
+salvam no navegador (localStorage) e podem ser reiniciados no Relatório.
