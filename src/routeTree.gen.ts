@@ -10,63 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as SoftwaresRouteImport } from './routes/softwares'
-import { Route as JogosSlugRouteImport } from './routes/jogos.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SoftwaresRoute = SoftwaresRouteImport.update({
-  id: '/softwares',
-  path: '/softwares',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JogosSlugRoute = JogosSlugRouteImport.update({
-  id: '/jogos/$slug',
-  path: '/jogos/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
-  '/softwares': typeof SoftwaresRoute
-  '/jogos/$slug': typeof JogosSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
-  '/softwares': typeof SoftwaresRoute
-  '/jogos/$slug': typeof JogosSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
-  '/softwares': typeof SoftwaresRoute
-  '/jogos/$slug': typeof JogosSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/softwares' | '/jogos/$slug'
+  fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/softwares' | '/jogos/$slug'
-  id: '__root__' | '/' | '/admin' | '/softwares' | '/jogos/$slug'
+  to: '/'
+  id: '__root__' | '/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
-  SoftwaresRoute: typeof SoftwaresRoute
-  JogosSlugRoute: typeof JogosSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,35 +48,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/softwares': {
-      id: '/softwares'
-      path: '/softwares'
-      fullPath: '/softwares'
-      preLoaderRoute: typeof SoftwaresRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/jogos/$slug': {
-      id: '/jogos/$slug'
-      path: '/jogos/$slug'
-      fullPath: '/jogos/$slug'
-      preLoaderRoute: typeof JogosSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
-  SoftwaresRoute: SoftwaresRoute,
-  JogosSlugRoute: JogosSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
