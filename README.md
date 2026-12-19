@@ -1,4 +1,4 @@
-# CANA & CIA — Gestão de vendas (demonstrativo)
+# REAL SALGADOS — Gestão (demonstrativo)
 
 Sistema demonstrativo funcional para salgaderia + caldo de cana:
 controle de hoje (entradas, saídas, saldo, copos vendidos), estoque de
