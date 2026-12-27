@@ -6,7 +6,7 @@
 <section class="card"><h2>Progresso</h2><div class="bar"><i id="fill"></i></div><p id="prog"></p><p><strong>Próximo passo:</strong> <span id="next"></span></p></section>
 
 <section><h2>Prioridades</h2><div class="grid">
-<article class="proj"><div class="emoji">🔥🤝</div><span class="tag">Prioridade 1 • custo zero</span><h3>Clientes quentes</h3><p>Barbudon, Everlan, Barber Luxe, Eduardo e Borges e REAL SALGADOS. Cobrar/fechar quem já viu o trabalho.</p></article>
+<article class="proj"><div class="emoji">🔥🤝</div><span class="tag">Prioridade 1 • custo zero</span><h3>Clientes quentes</h3><p>Everlan Barber (respondeu, R$ 297 = 3x R$ 99 ou R$ 247 Pix), Barber Luxe, Eduardo e Borges e REAL SALGADOS. Cobrar/fechar quem já viu o trabalho.</p></article>
 <article class="proj"><div class="emoji">🦁📱</div><span class="tag">Prioridade 2</span><h3>Mascote + Combo</h3><p>Site + mascote grátis por <strong>R$ 149,90</strong>. Teste até <strong>~R$ 60</strong>, julgar por conversas no WhatsApp.</p></article>
 <article class="proj"><div class="emoji">🍎📖</div><span class="tag">Prioridade 3</span><h3>Frutinhas Bíblicas</h3><p>Kit <strong>R$ 29,90</strong>. Só anunciar com checkout pronto. Teto de teste <strong>R$ 82</strong>.</p></article>
 <article class="proj"><div class="emoji">🍓▶️</div><span class="tag">Ativo futuro</span><h3>Canal YouTube Frutinhas</h3><p>Episódio 1 retoma em <strong>3 de janeiro</strong>. Mães assistem grátis e conhecem o kit.</p></article>
@@ -39,13 +39,13 @@
 </main>
 <script>
 const base=[
-{id:'b1',name:'Cobrar/fechar Barbudon',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
-{id:'b2',name:'Cobrar Everlan e Barber Luxe',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
+{id:'b1',name:'Cobrar/fechar Everlan Barber — R$ 297 (3x R$ 99 ou R$ 247 Pix)',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
+{id:'b2',name:'Cobrar Barber Luxe',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
 {id:'b3',name:'Fechar Eduardo e Borges / REAL SALGADOS',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
 {id:'b4',name:'Destravar Ads + subir criativo do combo',proj:'Mascote/Combo',date:'',prio:'Alta',inv:40},
 {id:'b5',name:'Checkout Frutinhas pronto e ligado na página',proj:'Frutinhas',date:'',prio:'Alta',inv:0},
 {id:'b6',name:'Retomar episódio Frutinhas',proj:'YouTube Frutinhas',date:'2027-01-03',prio:'Média',inv:0}];
-let tasks=JSON.parse(localStorage.getItem('planoSaoriTasks')||'null')||base;
+let tasks=(JSON.parse(localStorage.getItem('planoSaoriTasks')||'null')||base).filter(t=>!/barbudo+n/i.test(t.name||''));
 let done=JSON.parse(localStorage.getItem('planoSaoriDone')||'{}');
 function save(){localStorage.setItem('planoSaoriTasks',JSON.stringify(tasks));localStorage.setItem('planoSaoriDone',JSON.stringify(done))}
 function fmt(d){return d?new Date(d+'T12:00').toLocaleDateString('pt-BR'):''}
