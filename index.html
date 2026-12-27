@@ -1,0 +1,75 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plano da Saori — Cérebro de Organização</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#120d18;color:#fff7e6}header{padding:22px 16px;background:linear-gradient(135deg,#241033,#120d18);border-bottom:2px solid #d4af37}h1{margin:0;font-size:28px;color:#f5d76e}.sub{opacity:.85;margin-top:6px}main{max-width:980px;margin:auto;padding:16px}.bar{height:14px;background:#332244;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#ffe58a);width:0}.card{background:#1e152b;border:1px solid #4a3566;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 8px 24px #0006}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.proj{background:#271a3a;border:1px solid #5b437a;border-radius:16px;padding:14px}.emoji{font-size:44px}.tag{display:inline-block;background:#d4af37;color:#1a1200;font-weight:700;border-radius:99px;padding:3px 9px;font-size:12px}h2{color:#f5d76e}label{display:block;margin:8px 0}input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #5b437a;background:#120d18;color:#fff}button{background:#d4af37;color:#1a1200;border:0;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer}.task{display:flex;gap:10px;align-items:flex-start;background:#271a3a;padding:12px;border-radius:12px;margin:8px 0}.task input{width:auto;margin-top:4px}.muted{opacity:.75;font-size:14px}.warn{color:#ffb3b3}.ok{color:#a7f3c7}.rule{font-size:20px;font-weight:800;color:#ffe58a;text-align:center}
+</style></head><body>
+<header><h1>🧠 Plano da Saori</h1><div class="sub">Cérebro de organização • um gargalo por vez • renda sem pulverizar</div></header>
+<main>
+<section class="card"><h2>Progresso</h2><div class="bar"><i id="fill"></i></div><p id="prog"></p><p><strong>Próximo passo:</strong> <span id="next"></span></p></section>
+
+<section><h2>Prioridades</h2><div class="grid">
+<article class="proj"><div class="emoji">🔥🤝</div><span class="tag">Prioridade 1 • custo zero</span><h3>Clientes quentes</h3><p>Barbudon, Everlan, Barber Luxe, Eduardo e Borges e REAL SALGADOS. Cobrar/fechar quem já viu o trabalho.</p></article>
+<article class="proj"><div class="emoji">🦁📱</div><span class="tag">Prioridade 2</span><h3>Mascote + Combo</h3><p>Site + mascote grátis por <strong>R$ 149,90</strong>. Teste até <strong>~R$ 60</strong>, julgar por conversas no WhatsApp.</p></article>
+<article class="proj"><div class="emoji">🍎📖</div><span class="tag">Prioridade 3</span><h3>Frutinhas Bíblicas</h3><p>Kit <strong>R$ 29,90</strong>. Só anunciar com checkout pronto. Teto de teste <strong>R$ 82</strong>.</p></article>
+<article class="proj"><div class="emoji">🍓▶️</div><span class="tag">Ativo futuro</span><h3>Canal YouTube Frutinhas</h3><p>Episódio 1 retoma em <strong>3 de janeiro</strong>. Mães assistem grátis e conhecem o kit.</p></article>
+</div></section>
+
+<section class="card"><h2>💰 Simulador de investimento</h2><p class="muted">Sem pulverizar: escolha UM teste por vez.</p>
+<label>Quanto pretende investir (R$)<input id="inv" type="number" min="0" step="1" placeholder="Ex.: 60"></label>
+<label>Onde<select id="where"><option value="60">Mascote/Combo — teto ~R$ 60</option><option value="82">Frutinhas — teto R$ 82 (só com checkout)</option><option value="0">Clientes quentes — custo zero</option></select></label>
+<button onclick="sim()">Simular</button><p id="simout"></p></section>
+
+<section class="card"><h2>⚡ Gatilhos de otimização</h2><ul>
+<li><strong>Sem conversa/venda no teto:</strong> pausar, não jogar mais dinheiro.</li>
+<li><strong>Vendeu/conversou bem:</strong> escalar só <strong>+20%</strong> por vez.</li>
+<li><strong>Cliente viu e sumiu:</strong> cobrar com mensagem curta e prazo.</li>
+<li><strong>Checkout não pronto:</strong> não anunciar.</li></ul></section>
+
+<section class="card"><h2>📅 Calendário e avisos</h2><div id="cal"></div></section>
+
+<section class="card"><h2>✅ Checklist</h2><div id="tasks"></div></section>
+
+<section class="card"><h2>➕ Adicionar trabalho</h2>
+<label>Trabalho<input id="tname" placeholder="Ex.: cobrar cliente"></label>
+<label>Projeto<input id="tproj" placeholder="Ex.: Clientes quentes"></label>
+<label>Data<input id="tdate" type="date"></label>
+<label>Prioridade<select id="tprio"><option>Alta</option><option>Média</option><option>Baixa</option></select></label>
+<label>Investimento previsto (R$)<input id="tinv" type="number" min="0" step="1" value="0"></label>
+<button onclick="addTask()">Adicionar</button><p class="muted">Salvo neste aparelho (localStorage).</p></section>
+
+<section class="card"><p class="rule">Regra de ouro: um gargalo por vez.</p><h2>🔮 Futuro</h2><ul><li><strong>7 dias:</strong> 1 cliente fechado + combo rodando + checkout no ar.</li><li><strong>30 dias:</strong> renda de 2 fontes — clientes YUYU + Frutinhas testada.</li><li><strong>90 dias:</strong> agência local pagando contas, oferta digital vendendo e canal trazendo mães.</li></ul></section>
+</main>
+<script>
+const base=[
+{id:'b1',name:'Cobrar/fechar Barbudon',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
+{id:'b2',name:'Cobrar Everlan e Barber Luxe',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
+{id:'b3',name:'Fechar Eduardo e Borges / REAL SALGADOS',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
+{id:'b4',name:'Destravar Ads + subir criativo do combo',proj:'Mascote/Combo',date:'',prio:'Alta',inv:40},
+{id:'b5',name:'Checkout Frutinhas pronto e ligado na página',proj:'Frutinhas',date:'',prio:'Alta',inv:0},
+{id:'b6',name:'Retomar episódio Frutinhas',proj:'YouTube Frutinhas',date:'2027-01-03',prio:'Média',inv:0}];
+let tasks=JSON.parse(localStorage.getItem('planoSaoriTasks')||'null')||base;
+let done=JSON.parse(localStorage.getItem('planoSaoriDone')||'{}');
+function save(){localStorage.setItem('planoSaoriTasks',JSON.stringify(tasks));localStorage.setItem('planoSaoriDone',JSON.stringify(done))}
+function fmt(d){return d?new Date(d+'T12:00').toLocaleDateString('pt-BR'):''}
+function render(){
+ const box=document.getElementById('tasks');box.innerHTML='';
+ tasks.forEach(t=>{const div=document.createElement('div');div.className='task';
+ div.innerHTML=`<input type="checkbox" ${done[t.id]?'checked':''}><div><strong>${t.name}</strong><div class="muted">${t.proj||''} • ${t.prio||''} ${t.date?'• '+fmt(t.date):''} ${+t.inv?'• R$ '+Number(t.inv).toFixed(2).replace('.',','):''}</div></div>`;
+ div.querySelector('input').onchange=e=>{done[t.id]=e.target.checked;save();render()};box.appendChild(div)});
+ const total=tasks.length,ok=tasks.filter(t=>done[t.id]).length,pct=total?Math.round(ok/total*100):0;
+ document.getElementById('fill').style.width=pct+'%';
+ document.getElementById('prog').textContent=`${ok} de ${total} feitos • ${pct}% • investimento previsto: R$ ${tasks.reduce((s,t)=>s+(+t.inv||0),0).toFixed(2).replace('.',',')}`;
+ const nx=tasks.find(t=>!done[t.id]);document.getElementById('next').textContent=nx?nx.name:'tudo feito 🎉';
+ const today=new Date();today.setHours(0,0,0,0);
+ const cal=tasks.filter(t=>t.date).sort((a,b)=>a.date.localeCompare(b.date)).map(t=>{
+   const d=new Date(t.date+'T12:00');const diff=Math.round((d-today)/86400000);
+   const label=diff<0?'<span class="warn">atrasado</span>':diff===0?'<span class="ok">hoje</span>':diff===1?'amanhã':'em '+diff+' dias';
+   return `<p>📌 <strong>${fmt(t.date)}</strong> — ${t.name} (${label})</p>`}).join('');
+ document.getElementById('cal').innerHTML=cal||'<p class="muted">Sem datas ainda. Marco: 3 de janeiro — retomar episódio Frutinhas.</p>';
+}
+function addTask(){const name=document.getElementById('tname').value.trim();if(!name)return alert('Escreve o trabalho');
+ tasks.push({id:'t'+Date.now(),name,proj:document.getElementById('tproj').value,prio:document.getElementById('tprio').value,date:document.getElementById('tdate').value,inv:+document.getElementById('tinv').value||0});
+ save();render();document.getElementById('tname').value=''}
+function sim(){const v=+document.getElementById('inv').value||0,teto=+document.getElementById('where').value;const out=document.getElementById('simout');
+ if(teto===0){out.innerHTML='<span class="ok">Custo zero: melhor começo. Fecha cliente antes de gastar.</span>';return}
+ out.innerHTML=v<=teto?`<span class="ok">Dentro do teto de R$ ${teto}. Um teste só, julgar no fim.</span>`:`<span class="warn">Acima do teto de R$ ${teto}. Não pulveriza: corta pra R$ ${teto} ou espera vender.</span>`}
+render();
+</script></body></html>
