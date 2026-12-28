@@ -1,76 +1,304 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plano da Saori — Cérebro de Organização</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#120d18;color:#fff7e6}header{padding:22px 16px;background:linear-gradient(135deg,#241033,#120d18);border-bottom:2px solid #d4af37}h1{margin:0;font-size:28px;color:#f5d76e}.sub{opacity:.85;margin-top:6px}main{max-width:980px;margin:auto;padding:16px}.bar{height:14px;background:#332244;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#ffe58a);width:0}.card{background:#1e152b;border:1px solid #4a3566;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 8px 24px #0006}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.proj{background:#271a3a;border:1px solid #5b437a;border-radius:16px;padding:14px}.emoji{font-size:44px}.tag{display:inline-block;background:#d4af37;color:#1a1200;font-weight:700;border-radius:99px;padding:3px 9px;font-size:12px}h2{color:#f5d76e}label{display:block;margin:8px 0}input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #5b437a;background:#120d18;color:#fff}button{background:#d4af37;color:#1a1200;border:0;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer}.task{display:flex;gap:10px;align-items:flex-start;background:#271a3a;padding:12px;border-radius:12px;margin:8px 0}.task input{width:auto;margin-top:4px}.muted{opacity:.75;font-size:14px}.warn{color:#ffb3b3}.ok{color:#a7f3c7}.rule{font-size:20px;font-weight:800;color:#ffe58a;text-align:center}
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plano da Saori — Cérebro de Organização</title>
+<meta name="description" content="Cérebro de organização da Saori: prioridades, investimento sem pulverizar, calendário, checklist e futuro.">
+<style>
+:root{--bg:#0d0716;--bg2:#1a0f2e;--card:#1e1236;--card2:#261847;--line:#4b3573;--gold:#e8c766;--gold2:#fff0b3;--text:#fff8e7;--muted:#cfc3e8;--ok:#8ff0b3;--warn:#ffb3b3;--pink:#ff9ecb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);
+background:radial-gradient(900px 500px at 15% -5%,#4a2478 0,transparent 60%),radial-gradient(800px 450px at 95% 0,#6b4a12 0,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg) 45%);min-height:100vh}
+a{color:var(--gold2)}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(16,8,30,.86);border-bottom:1px solid #6b521f}
+.hwrap{max-width:1120px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:46px;height:46px;flex:0 0 auto}
+h1{margin:0;font-size:26px;letter-spacing:.2px;background:linear-gradient(90deg,#fff3c4,var(--gold),#c9972f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px;margin-top:2px}
+nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:13px;font-weight:700;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:#ffffff10}
+nav a:hover{border-color:var(--gold)}
+main{max-width:1120px;margin:auto;padding:22px 18px 60px}
+.hero{position:relative;overflow:hidden;border:1px solid #7a5c22;border-radius:24px;padding:26px;
+background:linear-gradient(135deg,#2b1650 0%,#1c0f38 55%,#33200a 130%);box-shadow:0 24px 60px #000a}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;border-radius:50%;
+background:radial-gradient(circle,#e8c76633,transparent 65%)}
+.hero h2{margin:0 0 6px;font-size:30px;color:var(--gold2)}
+.hero p.lead{margin:0 0 18px;color:var(--muted);max-width:640px;line-height:1.5}
+.bar{height:16px;background:#120826;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b8860b,var(--gold),var(--gold2));transition:width .5s}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.stat{background:#ffffff0d;border:1px solid var(--line);border-radius:16px;padding:12px 16px;min-width:150px}
+.stat b{display:block;font-size:20px;color:var(--gold2)}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.next{margin-top:16px;background:#e8c76614;border:1px dashed #a8842f;border-radius:16px;padding:14px 16px;font-size:17px}
+.next b{color:var(--gold2)}
+h2.sec{font-size:24px;color:var(--gold2);margin:36px 0 4px}
+p.secsub{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:16px}
+.proj{position:relative;border-radius:22px;padding:18px;border:1px solid var(--line);overflow:hidden;
+background:linear-gradient(165deg,var(--card2),var(--card));box-shadow:0 16px 40px #0008;transition:transform .2s,border-color .2s}
+.proj:hover{transform:translateY(-3px);border-color:#a8842f}
+.art{height:128px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;border:1px solid #ffffff1f}
+.art svg{height:112px;width:auto;filter:drop-shadow(0 10px 14px #0009)}
+.a1{background:radial-gradient(circle at 50% 20%,#7a3b12,#2a1408 75%)}
+.a2{background:radial-gradient(circle at 50% 20%,#7a4a6b,#2a1024 75%)}
+.a3{background:radial-gradient(circle at 50% 20%,#6b5510,#241a06 75%)}
+.a4{background:radial-gradient(circle at 50% 20%,#5b1f4d,#200a2e 75%)}
+.tag{display:inline-block;background:linear-gradient(90deg,#c9972f,var(--gold));color:#241703;font-weight:800;border-radius:99px;padding:4px 11px;font-size:12px}
+.proj h3{margin:10px 0 6px;font-size:20px}
+.proj p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
+.proj p b{color:var(--text)}
+.mini{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.mini span{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:5px 9px;background:#ffffff0a;color:var(--gold2)}
+.card{background:linear-gradient(165deg,#21143f,#170d2c);border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 16px 40px #0007}
+.card h3{margin:0 0 8px;font-size:20px;color:var(--gold2)}
+.muted{color:var(--muted);line-height:1.55}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+label{display:block;margin:12px 0;font-weight:600;font-size:14px}
+input,select{width:100%;margin-top:6px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#0f0720;color:var(--text);font-size:15px}
+input:focus,select:focus{outline:2px solid #a8842f;border-color:var(--gold)}
+button{background:linear-gradient(90deg,#c9972f,var(--gold));color:#241703;border:0;padding:13px 20px;border-radius:13px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 8px 20px #0007}
+button:hover{filter:brightness(1.08)}
+.out{margin-top:14px;padding:13px 15px;border-radius:13px;background:#ffffff0a;border:1px solid var(--line);line-height:1.55;display:none}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
+ul.trig{margin:8px 0 0;padding-left:20px;line-height:1.9;color:var(--muted)}
+ul.trig b{color:var(--text)}
+.task{display:flex;gap:12px;align-items:flex-start;background:#ffffff08;border:1px solid var(--line);padding:14px;border-radius:15px;margin:9px 0}
+.task input{width:20px;height:20px;margin-top:2px;accent-color:#d4af37;flex:0 0 auto}
+.task.done strong{text-decoration:line-through;opacity:.6}
+.task .meta{color:var(--muted);font-size:13px;margin-top:3px}
+.pill{font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;background:#e8c76622;color:var(--gold2);border:1px solid #a8842f66}
+.calrow{display:flex;gap:12px;align-items:center;background:#ffffff08;border:1px solid var(--line);border-radius:15px;padding:12px 14px;margin:9px 0}
+.caldate{background:linear-gradient(180deg,#3a2266,#241243);border:1px solid #7a5c22;border-radius:12px;text-align:center;padding:7px 10px;min-width:64px}
+.caldate b{display:block;font-size:19px;color:var(--gold2);line-height:1}
+.caldate span{font-size:11px;color:var(--muted);text-transform:uppercase}
+.rule{font-size:22px;font-weight:900;text-align:center;color:var(--gold2);margin:6px 0 14px}
+.future{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.future div{background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:16px;line-height:1.6;color:var(--muted)}
+.future b{display:block;color:var(--gold2);font-size:17px;margin-bottom:5px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 16px 40px}
+@media(max-width:640px){h1{font-size:21px}.hero{padding:20px}.hero h2{font-size:24px}nav{display:none}}
 </style></head><body>
-<header><h1>🧠 Plano da Saori</h1><div class="sub">Cérebro de organização • um gargalo por vez • renda sem pulverizar</div></header>
+
+<header><div class="hwrap">
+<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b3"/><stop offset="1" stop-color="#c9972f"/></linearGradient></defs>
+<circle cx="32" cy="32" r="29" fill="#241243" stroke="url(#lg)" stroke-width="3"/>
+<path d="M32 14c4 7 4 13 0 20-4-7-4-13 0-20z" fill="url(#lg)"/>
+<path d="M18 26c7 1 12 5 14 12-7-1-12-5-14-12zM46 26c-7 1-12 5-14 12 7-1 12-5 14-12z" fill="#e8c766" opacity=".85"/>
+<path d="M20 44c8 5 16 5 24 0" stroke="url(#lg)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+<div><h1>Plano da Saori</h1><div class="sub">Cérebro de organização &bull; um gargalo por vez &bull; renda sem pulverizar</div></div>
+<nav><a href="#prioridades">Prioridades</a><a href="#simulador">Investimento</a><a href="#calendario">Calendário</a><a href="#checklist">Checklist</a></nav>
+</div></header>
+
 <main>
-<section class="card"><h2>Progresso</h2><div class="bar"><i id="fill"></i></div><p id="prog"></p><p><strong>Próximo passo:</strong> <span id="next"></span></p></section>
+<section class="hero">
+<h2>Teu cérebro de organização</h2>
+<p class="lead">Tudo num lugar só: o que vem primeiro, quanto gastar sem pulverizar, quando cobrar e o próximo passo. Um projeto por vez, sem se sobrecarregar.</p>
+<div class="bar"><i id="fill"></i></div>
+<div class="stats">
+<div class="stat"><b id="pct">0%</b><span>progresso</span></div>
+<div class="stat"><b id="count">0 de 0</b><span>tarefas feitas</span></div>
+<div class="stat"><b id="invtotal">R$ 0,00</b><span>investimento previsto</span></div>
+</div>
+<div class="next">Próximo passo: <b id="next">—</b></div>
+</section>
 
-<section><h2>Prioridades</h2><div class="grid">
-<article class="proj"><div class="emoji">🔥🤝</div><span class="tag">Prioridade 1 • custo zero</span><h3>Clientes quentes</h3><p>Eduardo e Borges e REAL SALGADOS. Cobrar/fechar quem já viu o trabalho.</p></article>
-<article class="proj"><div class="emoji">👶🥣</div><span class="tag">Prioridade • criativo pronto</span><h3>Bebê Comendo Bem</h3><p>Cardápio <strong>R$ 14,90</strong>. Criativo pronto, falta checkout Cakto. Teto de teste <strong>R$ 37</strong>, só anunciar com checkout.</p></article>
-<article class="proj"><div class="emoji">🦁📱</div><span class="tag">Prioridade 2</span><h3>Mascote + Combo</h3><p>Site + mascote grátis por <strong>R$ 149,90</strong>. Teste até <strong>~R$ 60</strong>, julgar por conversas no WhatsApp.</p></article>
-<article class="proj"><div class="emoji">🍎📖</div><span class="tag">Prioridade 3</span><h3>Frutinhas Bíblicas</h3><p>Kit <strong>R$ 29,90</strong>. Só anunciar com checkout pronto. Teto de teste <strong>R$ 82</strong>.</p></article>
-<article class="proj"><div class="emoji">🍓▶️</div><span class="tag">Ativo futuro</span><h3>Canal YouTube Frutinhas</h3><p>Episódio 1 retoma em <strong>3 de janeiro</strong>. Mães assistem grátis e conhecem o kit.</p></article>
-</div></section>
+<h2 class="sec" id="prioridades">Prioridades</h2>
+<p class="secsub">Na ordem de atacar. Primeiro quem já viu teu trabalho e custa zero.</p>
+<div class="grid">
 
-<section class="card"><h2>💰 Simulador de investimento</h2><p class="muted">Sem pulverizar: escolha UM teste por vez.</p>
+<article class="proj">
+<div class="art a1"><svg viewBox="0 0 200 130" role="img" aria-label="Perfume e salgado, clientes quentes">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#c9972f"/></linearGradient></defs>
+<path d="M52 18c8 14 8 24 0 36-8-12-8-22 0-36z" fill="#ff9a3c"/><path d="M52 32c4 7 4 12 0 18-4-6-4-11 0-18z" fill="#ffd23c"/>
+<rect x="38" y="62" width="28" height="8" rx="3" fill="url(#g1)"/><rect x="44" y="70" width="16" height="10" fill="#8a6a1f"/>
+<rect x="30" y="80" width="44" height="42" rx="9" fill="#3a1c52" stroke="url(#g1)" stroke-width="3"/>
+<rect x="42" y="92" width="20" height="18" rx="4" fill="url(#g1)"/><text x="52" y="105" text-anchor="middle" font-size="10" font-weight="bold" fill="#241703">EB</text>
+<path d="M96 108c14-26 44-34 66-18 6 5 4 14-4 20-20 14-50 12-62-2z" fill="#e8a54b" stroke="#b97722" stroke-width="3"/>
+<path d="M108 100c10-14 30-20 46-12M114 110c12-8 28-10 40-4" stroke="#b97722" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="150" cy="52" r="17" fill="#fff3c4" stroke="url(#g1)" stroke-width="3"/>
+<path d="M141 52l6 6 12-12" stroke="#8a6a1f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+<span class="tag">Prioridade 1 &bull; custo zero</span>
+<h3>Clientes quentes</h3>
+<p><b>Eduardo e Borges</b> e <b>REAL SALGADOS</b>. Cobrar e fechar quem já viu o trabalho, modelo YUYU, sem gastar anúncio.</p>
+<div class="mini"><span>R$ 0 de anúncio</span><span>fechar primeiro</span></div>
+</article>
+
+<article class="proj">
+<div class="art a2"><svg viewBox="0 0 200 130" role="img" aria-label="Bebê comendo, tigela e colher">
+<circle cx="86" cy="52" r="34" fill="#ffd9c2"/><path d="M58 40c4-20 52-22 56 0-14-10-42-10-56 0z" fill="#5b3a29"/>
+<circle cx="74" cy="52" r="4" fill="#33231c"/><circle cx="98" cy="52" r="4" fill="#33231c"/>
+<circle cx="64" cy="64" r="7" fill="#ffb3b3" opacity=".8"/><circle cx="108" cy="64" r="7" fill="#ffb3b3" opacity=".8"/>
+<path d="M78 66c5 6 11 6 16 0" stroke="#b35c44" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M52 122c4-24 16-34 34-34s30 10 34 34z" fill="#ff9ecb"/>
+<path d="M118 92h58c0 20-12 30-29 30s-29-10-29-30z" fill="#7ec8e3" stroke="#3d7ea6" stroke-width="3"/>
+<path d="M122 92c8-8 48-8 50 0z" fill="#ffb84d"/>
+<path d="M146 88l22-30" stroke="#e8c766" stroke-width="6" stroke-linecap="round"/><ellipse cx="172" cy="52" rx="10" ry="7" fill="#e8c766" transform="rotate(-50 172 52)"/>
+<circle cx="36" cy="34" r="9" fill="#ff8a5c"/><path d="M36 25c2-6 8-8 12-6-2 6-7 8-12 6z" fill="#7bc47f"/>
+</svg></div>
+<span class="tag">Prioridade &bull; criativo pronto</span>
+<h3>Bebê Comendo Bem</h3>
+<p>Cardápio de introdução alimentar <b>R$ 14,90</b>. Criativo das mamães pronto, <b>falta o checkout</b> da Cakto.</p>
+<div class="mini"><span>teto de teste R$ 37</span><span>só anunciar com checkout</span></div>
+</article>
+
+<article class="proj">
+<div class="art a3"><svg viewBox="0 0 200 130" role="img" aria-label="Leão mascote com celular">
+<circle cx="74" cy="62" r="46" fill="#c96a1e"/><circle cx="74" cy="62" r="46" fill="none" stroke="#8a4410" stroke-width="4" stroke-dasharray="7 6"/>
+<circle cx="74" cy="64" r="32" fill="#f7c873"/>
+<circle cx="48" cy="40" r="9" fill="#f7c873"/><circle cx="100" cy="40" r="9" fill="#f7c873"/>
+<circle cx="63" cy="60" r="4" fill="#33231c"/><circle cx="85" cy="60" r="4" fill="#33231c"/>
+<ellipse cx="74" cy="74" rx="13" ry="10" fill="#ffe3ae"/><path d="M68 70h12l-6 7z" fill="#8a4410"/>
+<path d="M74 77v5M74 82c-4 5-10 5-13 1M74 82c4 5 10 5 13 1" stroke="#8a4410" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="128" y="24" width="46" height="86" rx="10" fill="#16102a" stroke="#e8c766" stroke-width="3"/>
+<rect x="135" y="36" width="32" height="24" rx="5" fill="#3a2266"/>
+<circle cx="151" cy="48" r="8" fill="#f7c873"/>
+<rect x="135" y="66" width="32" height="7" rx="3" fill="#cfc3e8"/><rect x="135" y="77" width="24" height="7" rx="3" fill="#8d7fb8"/>
+<rect x="135" y="90" width="32" height="13" rx="6" fill="#2fbf71"/>
+</svg></div>
+<span class="tag">Prioridade 2</span>
+<h3>Mascote + Combo</h3>
+<p>Site promocional com mascote grátis por <b>R$ 149,90</b>. Julgar por conversas no WhatsApp, não por clique barato.</p>
+<div class="mini"><span>teste até ~R$ 60</span><span>destravar Ads +R$ 40</span></div>
+</article>
+
+<article class="proj">
+<div class="art a4"><svg viewBox="0 0 200 130" role="img" aria-label="Maçãzinha e livro aberto">
+<path d="M66 44c-16-12-40 2-38 26 2 26 22 46 38 46s36-20 38-46c2-24-22-38-38-26z" fill="#e8455a" stroke="#a51f38" stroke-width="3"/>
+<path d="M66 42c0-10 4-16 12-20" stroke="#5b3a29" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M78 22c10-8 24-4 28 4-10 8-24 4-28-4z" fill="#7bc47f"/>
+<circle cx="54" cy="72" r="4.5" fill="#fff"/><circle cx="78" cy="72" r="4.5" fill="#fff"/>
+<circle cx="54" cy="73" r="2.2" fill="#33231c"/><circle cx="78" cy="73" r="2.2" fill="#33231c"/>
+<circle cx="44" cy="84" r="6" fill="#ffb3b3" opacity=".85"/><circle cx="88" cy="84" r="6" fill="#ffb3b3" opacity=".85"/>
+<path d="M60 84c4 5 8 5 12 0" stroke="#7a1028" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M112 52c12-7 26-7 38 0v56c-12-7-26-7-38 0zM150 52c12-7 26-7 38 0v56c-12-7-26-7-38 0z" fill="#fff6dd" stroke="#c9972f" stroke-width="3"/>
+<path d="M150 52v56" stroke="#c9972f" stroke-width="3"/>
+<path d="M120 66c7-3 14-3 21 0M120 78c7-3 14-3 21 0M159 66c7-3 14-3 21 0M159 78c7-3 14-3 21 0" stroke="#b8a888" stroke-width="3" stroke-linecap="round"/>
+<path d="M150 34l3.5 8 8.5 1-6 6 1.5 8.5-7.5-4-7.5 4L144 49l-6-6 8.5-1z" fill="#e8c766"/>
+</svg></div>
+<span class="tag">Prioridade 3</span>
+<h3>Frutinhas Bíblicas</h3>
+<p>Kit <b>R$ 29,90</b> com 10 histórias e 40 desenhos. Canal no YouTube traz as mães, episódio retoma <b>3 de janeiro</b>.</p>
+<div class="mini"><span>teto de teste R$ 82</span><span>só com checkout</span></div>
+</article>
+</div>
+
+<div class="cols">
+<section class="card" id="simulador">
+<h3>Simulador de investimento</h3>
+<p class="muted">Sem pulverizar: um teste por vez, com teto. R$ 100 espalhado em tudo não prova nada.</p>
 <label>Quanto pretende investir (R$)<input id="inv" type="number" min="0" step="1" placeholder="Ex.: 60"></label>
-<label>Onde<select id="where"><option value="60">Mascote/Combo — teto ~R$ 60</option><option value="82">Frutinhas — teto R$ 82 (só com checkout)</option><option value="37">Bebê Comendo Bem — teto R$ 37 (só com checkout)</option><option value="0">Clientes quentes — custo zero</option></select></label>
-<button onclick="sim()">Simular</button><p id="simout"></p></section>
+<label>Onde<select id="where">
+<option value="0">Clientes quentes — custo zero</option>
+<option value="37">Bebê Comendo Bem — teto R$ 37 (só com checkout)</option>
+<option value="60">Mascote/Combo — teto ~R$ 60</option>
+<option value="82">Frutinhas — teto R$ 82 (só com checkout)</option>
+</select></label>
+<button onclick="sim()">Simular</button>
+<div class="out" id="simout"></div>
+</section>
 
-<section class="card"><h2>⚡ Gatilhos de otimização</h2><ul>
-<li><strong>Sem conversa/venda no teto:</strong> pausar, não jogar mais dinheiro.</li>
-<li><strong>Vendeu/conversou bem:</strong> escalar só <strong>+20%</strong> por vez.</li>
-<li><strong>Cliente viu e sumiu:</strong> cobrar com mensagem curta e prazo.</li>
-<li><strong>Checkout não pronto:</strong> não anunciar.</li></ul></section>
+<section class="card">
+<h3>Gatilhos de otimização</h3>
+<ul class="trig">
+<li><b>Sem conversa/venda até o teto:</b> pausar, não jogar mais dinheiro.</li>
+<li><b>Vendeu ou conversou bem:</b> escalar só <b>+20%</b> por vez, a cada 2 dias.</li>
+<li><b>Cliente viu e sumiu:</b> cobrar com mensagem curta e prazo.</li>
+<li><b>Checkout não pronto:</b> não anunciar, por melhor que seja o criativo.</li>
+<li><b>Custo por compra acima do líquido:</b> trocar criativo/página ou matar.</li>
+</ul>
+</section>
+</div>
 
-<section class="card"><h2>📅 Calendário e avisos</h2><div id="cal"></div></section>
+<section class="card" id="calendario">
+<h3>Calendário e avisos</h3>
+<p class="muted">Datas das tuas tarefas, com aviso de hoje, amanhã ou atrasado.</p>
+<div id="cal"></div>
+</section>
 
-<section class="card"><h2>✅ Checklist</h2><div id="tasks"></div></section>
+<section class="card" id="checklist">
+<h3>Checklist</h3>
+<p class="muted">Marca o que fez. Salva neste aparelho e o progresso lá em cima anda junto.</p>
+<div id="tasks"></div>
+</section>
 
-<section class="card"><h2>➕ Adicionar trabalho</h2>
+<section class="card">
+<h3>Adicionar trabalho</h3>
+<p class="muted">Qualquer trabalho novo entra aqui e fica no teu plano.</p>
+<div class="cols">
+<div>
 <label>Trabalho<input id="tname" placeholder="Ex.: cobrar cliente"></label>
 <label>Projeto<input id="tproj" placeholder="Ex.: Clientes quentes"></label>
+</div>
+<div>
 <label>Data<input id="tdate" type="date"></label>
 <label>Prioridade<select id="tprio"><option>Alta</option><option>Média</option><option>Baixa</option></select></label>
 <label>Investimento previsto (R$)<input id="tinv" type="number" min="0" step="1" value="0"></label>
-<button onclick="addTask()">Adicionar</button><p class="muted">Salvo neste aparelho (localStorage).</p></section>
+</div>
+</div>
+<button onclick="addTask()">Adicionar ao plano</button>
+</section>
 
-<section class="card"><p class="rule">Regra de ouro: um gargalo por vez.</p><h2>🔮 Futuro</h2><ul><li><strong>7 dias:</strong> 1 cliente fechado + combo rodando + checkout no ar.</li><li><strong>30 dias:</strong> renda de 2 fontes — clientes YUYU + Frutinhas testada.</li><li><strong>90 dias:</strong> agência local pagando contas, oferta digital vendendo e canal trazendo mães.</li></ul></section>
+<section class="card">
+<p class="rule">Regra de ouro: um gargalo por vez.</p>
+<div class="future">
+<div><b>7 dias</b>1 cliente fechado, combo rodando e checkout no ar.</div>
+<div><b>30 dias</b>Renda de 2 fontes: clientes YUYU e uma oferta digital testada de verdade.</div>
+<div><b>90 dias</b>Agência local pagando as contas, oferta vendendo e canal trazendo mães toda semana.</div>
+</div>
+</section>
 </main>
+<footer>Plano da Saori &bull; YUYU Software Company &bull; falou aqui, edita aqui.</footer>
+
 <script>
 const base=[
-{id:'b1',name:'Fechar Eduardo e Borges',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
-{id:'b2',name:'Fechar REAL SALGADOS',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
-{id:'b3',name:'Checkout Cakto Bebê Comendo Bem (R$ 14,90) e ligar na página',proj:'Bebê Comendo Bem',date:'',prio:'Alta',inv:0},
-{id:'b4',name:'Destravar Ads + subir criativo do combo',proj:'Mascote/Combo',date:'',prio:'Alta',inv:40},
-{id:'b5',name:'Checkout Frutinhas pronto e ligado na página',proj:'Frutinhas',date:'',prio:'Alta',inv:0},
-{id:'b6',name:'Retomar episódio Frutinhas',proj:'YouTube Frutinhas',date:'2027-01-03',prio:'Média',inv:0}];
-let tasks=(JSON.parse(localStorage.getItem('planoSaoriTasks')||'null')||base).filter(t=>!/barbudo+n|everla+n|barber\s+luxe/i.test(t.name||''));
+{id:'b1',name:'Entregar cartão + catálogo do Eduardo e Borges',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
+{id:'b2',name:'Fechar REAL SALGADOS (enviar sistema e preço)',proj:'Clientes quentes',date:'',prio:'Alta',inv:0},
+{id:'b3',name:'Subir PDF Bebê Comendo Bem na Cakto (R$ 14,90, Pixel Padrão) e mandar o checkout',proj:'Bebê Comendo Bem',date:'',prio:'Alta',inv:0},
+{id:'b4',name:'Destravar limite do Ads (+R$ 40) e subir criativo do combo',proj:'Mascote/Combo',date:'',prio:'Alta',inv:40},
+{id:'b5',name:'Checkout Frutinhas pronto e ligado na página',proj:'Frutinhas Bíblicas',date:'',prio:'Alta',inv:0},
+{id:'b6',name:'Retomar episódio 1 das Frutinhas (YouTube)',proj:'Frutinhas Bíblicas',date:'2027-01-03',prio:'Média',inv:0}];
+const banned=/barbudo+n|everla+n|barber\s*luxe|vila\s*m[aá]gica/i;
+let tasks=(JSON.parse(localStorage.getItem('planoSaoriTasks')||'null')||base).filter(t=>!banned.test((t.name||'')+' '+(t.proj||'')));
+if(!tasks.length)tasks=base.slice();
 let done=JSON.parse(localStorage.getItem('planoSaoriDone')||'{}');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',');
 function save(){localStorage.setItem('planoSaoriTasks',JSON.stringify(tasks));localStorage.setItem('planoSaoriDone',JSON.stringify(done))}
 function fmt(d){return d?new Date(d+'T12:00').toLocaleDateString('pt-BR'):''}
 function render(){
- const box=document.getElementById('tasks');box.innerHTML='';
- tasks.forEach(t=>{const div=document.createElement('div');div.className='task';
- div.innerHTML=`<input type="checkbox" ${done[t.id]?'checked':''}><div><strong>${t.name}</strong><div class="muted">${t.proj||''} • ${t.prio||''} ${t.date?'• '+fmt(t.date):''} ${+t.inv?'• R$ '+Number(t.inv).toFixed(2).replace('.',','):''}</div></div>`;
- div.querySelector('input').onchange=e=>{done[t.id]=e.target.checked;save();render()};box.appendChild(div)});
+ const box=$('tasks');box.innerHTML='';
+ tasks.forEach(t=>{
+  const div=document.createElement('div');div.className='task'+(done[t.id]?' done':'');
+  div.innerHTML='<input type="checkbox" '+(done[t.id]?'checked':'')+'><div><strong>'+esc(t.name)+'</strong> <span class="pill">'+esc(t.prio||'Alta')+'</span><div class="meta">'+esc(t.proj||'')+(t.date?' &bull; '+fmt(t.date):'')+(+t.inv?' &bull; '+money(t.inv):' &bull; custo zero')+'</div></div>';
+  div.querySelector('input').onchange=e=>{done[t.id]=e.target.checked;save();render()};
+  box.appendChild(div)});
  const total=tasks.length,ok=tasks.filter(t=>done[t.id]).length,pct=total?Math.round(ok/total*100):0;
- document.getElementById('fill').style.width=pct+'%';
- document.getElementById('prog').textContent=`${ok} de ${total} feitos • ${pct}% • investimento previsto: R$ ${tasks.reduce((s,t)=>s+(+t.inv||0),0).toFixed(2).replace('.',',')}`;
- const nx=tasks.find(t=>!done[t.id]);document.getElementById('next').textContent=nx?nx.name:'tudo feito 🎉';
+ $('fill').style.width=pct+'%';$('pct').textContent=pct+'%';$('count').textContent=ok+' de '+total;
+ $('invtotal').textContent=money(tasks.filter(t=>!done[t.id]).reduce((s,t)=>s+(+t.inv||0),0));
+ const nx=tasks.find(t=>!done[t.id]);$('next').textContent=nx?nx.name:'tudo feito, parabéns!';
  const today=new Date();today.setHours(0,0,0,0);
- const cal=tasks.filter(t=>t.date).sort((a,b)=>a.date.localeCompare(b.date)).map(t=>{
-   const d=new Date(t.date+'T12:00');const diff=Math.round((d-today)/86400000);
-   const label=diff<0?'<span class="warn">atrasado</span>':diff===0?'<span class="ok">hoje</span>':diff===1?'amanhã':'em '+diff+' dias';
-   return `<p>📌 <strong>${fmt(t.date)}</strong> — ${t.name} (${label})</p>`}).join('');
- document.getElementById('cal').innerHTML=cal||'<p class="muted">Sem datas ainda. Marco: 3 de janeiro — retomar episódio Frutinhas.</p>';
+ const months=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+ const rows=tasks.filter(t=>t.date&&!done[t.id]).sort((a,b)=>a.date.localeCompare(b.date)).map(t=>{
+  const d=new Date(t.date+'T12:00');const diff=Math.round((new Date(t.date+'T00:00')-today)/86400000);
+  const label=diff<0?'<span class="warn">atrasado há '+(-diff)+' dia(s)</span>':diff===0?'<span class="ok">é hoje</span>':diff===1?'<span class="ok">é amanhã</span>':'em '+diff+' dias';
+  return '<div class="calrow"><div class="caldate"><b>'+d.getDate()+'</b><span>'+months[d.getMonth()]+' '+d.getFullYear()+'</span></div><div><strong>'+esc(t.name)+'</strong><div class="meta" style="color:var(--muted);font-size:13px">'+esc(t.proj||'')+' &bull; '+label+'</div></div></div>'}).join('');
+ $('cal').innerHTML=rows||'<p class="muted">Sem datas pendentes. Marco fixo: 3 de janeiro de 2027, retomar o episódio das Frutinhas.</p>';
 }
-function addTask(){const name=document.getElementById('tname').value.trim();if(!name)return alert('Escreve o trabalho');
- tasks.push({id:'t'+Date.now(),name,proj:document.getElementById('tproj').value,prio:document.getElementById('tprio').value,date:document.getElementById('tdate').value,inv:+document.getElementById('tinv').value||0});
- save();render();document.getElementById('tname').value=''}
-function sim(){const v=+document.getElementById('inv').value||0,teto=+document.getElementById('where').value;const out=document.getElementById('simout');
- if(teto===0){out.innerHTML='<span class="ok">Custo zero: melhor começo. Fecha cliente antes de gastar.</span>';return}
- out.innerHTML=v<=teto?`<span class="ok">Dentro do teto de R$ ${teto}. Um teste só, julgar no fim.</span>`:`<span class="warn">Acima do teto de R$ ${teto}. Não pulveriza: corta pra R$ ${teto} ou espera vender.</span>`}
+function addTask(){
+ const name=$('tname').value.trim();if(!name){alert('Escreve o trabalho primeiro');return}
+ tasks.push({id:'t'+Date.now(),name,proj:$('tproj').value.trim()||'Geral',prio:$('tprio').value,date:$('tdate').value,inv:+$('tinv').value||0});
+ save();render();$('tname').value='';$('tproj').value='';
+ document.getElementById('checklist').scrollIntoView({behavior:'smooth'});
+}
+function sim(){
+ const v=+$('inv').value||0,teto=+$('where').value,out=$('simout');out.style.display='block';
+ if(teto===0){out.innerHTML='<span class="ok"><b>Custo zero, melhor começo.</b></span> Fecha cliente antes de gastar um real de anúncio.';return}
+ if(v<=0){out.innerHTML='Escreve quanto pretende investir pra eu conferir contra o teto de <b>'+money(teto)+'</b>.';return}
+ out.innerHTML=v<=teto
+  ?'<span class="ok"><b>Dentro do teto de '+money(teto)+'.</b></span> Um teste só, sem tocar nas primeiras 24h, e julgar no fim do teto.'
+  :'<span class="warn"><b>Acima do teto de '+money(teto)+'.</b></span> Não pulveriza: corta pra '+money(teto)+' ou espera a primeira venda pagar o resto.';
+}
 render();
 </script></body></html>
